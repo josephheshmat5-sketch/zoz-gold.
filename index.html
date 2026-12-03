@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5c2d91" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ZOZ-GOLD" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ZOZ-GOLD - إدارة الباقات والخطوط (Offline)</title>
+  <style>
+    :root {
+      --primary: #5c2d91;
+      --primary-dark: #431d6e;
+      --primary-light: #7b42bc;
+      --primary-bg: #f3ebf9;
+      --whatsapp: #16a34a;
+      --whatsapp-bg: #dcfce7;
+      --bg-body: #f8f9fa;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --warning: #f59e0b;
+      --warning-dark: #b45309;
+      --warning-bg: #fffbeb;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(92, 45, 145, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.35rem; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-muted { color: var(--text-muted); }
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning-dark); }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 16px 16px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .month-bar {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .month-select {
+      background: transparent;
+      color: #fff;
+      border: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      outline: none;
+      cursor: pointer;
+      padding: 4px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .month-select option {
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .month-nav-btn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      box-shadow: var(--shadow-sm);
+      border-right: 4px solid var(--primary);
+    }
+    .kpi-card.success { border-right-color: var(--success); }
+    .kpi-card.warning { border-right-color: var(--warning); }
+    .kpi-card.danger { border-right-color: var(--danger); }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #1e293b; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text-main); }
+    .btn-soft { background: var(--primary-bg); color: var(--primary); }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+    .btn-xs { padding: 5px 9px; font-size: 0.74rem; border-radius: 8px; }
+
+    .btn-copy-pill {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .btn-copy-pill:active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp-bg);
+      color: var(--whatsapp);
+      border: 1.5px solid #86efac;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .btn-wa:active {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-edit-pkg {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-primary { background: var(--primary-bg); color: var(--primary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning-dark); }
+    .badge-neutral { background: #f1f5f9; color: #475569; }
+
+    /* Payment Dots */
+    .status-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .status-dot.paid { background-color: var(--success); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+    .status-dot.partial { background-color: var(--warning); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); }
+    .status-dot.unpaid { background-color: var(--danger); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #fff;
+      outline: none;
+    }
+    .input:focus { border-color: var(--primary); }
+    .input-sm { padding: 7px 10px; font-size: 0.84rem; border-radius: var(--radius-sm); }
+
+    /* Progress & Distribution Slots */
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 7px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      border-radius: 999px;
+    }
+    .progress-fill.over { background: var(--danger); }
+    .progress-fill.full { background: var(--success); }
+
+    .line-total-box {
+      background: linear-gradient(135deg, #f3ebf9 0%, #ede9fe 100%);
+      border: 1.5px solid var(--primary-light);
+      padding: 5px 11px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .slot-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      margin-top: 8px;
+      background: #fff;
+    }
+    .slot-item.empty {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      border-style: dashed;
+      cursor: pointer;
+    }
+    .slot-item.empty:hover { border-color: var(--primary); background: var(--primary-bg); }
+
+    .full-client-name {
+      font-weight: 800;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      word-break: break-word;
+      white-space: normal;
+      line-height: 1.35;
+    }
+
+    /* Analytics Bars */
+    .chart-row {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .chart-bar-bg {
+      height: 12px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .chart-bar-profit { background: linear-gradient(90deg, #10b981, #059669); height: 100%; }
+    .chart-bar-loss { background: linear-gradient(90deg, #ef4444, #dc2626); height: 100%; }
+    .chart-bar-open { background: #94a3b8; height: 100%; }
+
+    .filter-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 68px;
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 0.67rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 2.1; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+      padding: 12px;
+    }
+    @media (min-width: 540px) { .modal-backdrop { align-items: center; } }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 22px;
+      padding: 20px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 9999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Lock / Login Screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(155deg, #2d124d 0%, #5c2d91 55%, #7b42bc 100%);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lock-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .lock-logo {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.45rem;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(92, 45, 145, 0.3);
+    }
+    .btn-fingerprint {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border: 1.5px solid #334155;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-fingerprint:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+  <!-- LOCK / LOGIN SCREEN -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-logo">WE</div>
+      <h1 class="text-lg font-extrabold">تسجيل الدخول للنظام</h1>
+      <p class="text-xs text-muted mb-3">إدارة الباقات والخطوط • محمي بكلمة مرور وبصمة</p>
+
+      <div id="login-error-box" class="hidden text-xs font-bold text-danger mb-2" style="background:var(--danger-bg); padding:8px; border-radius:10px;"></div>
+
+      <form onsubmit="handlePasswordLogin(event)" style="text-align:right;">
+        <div class="form-group">
+          <label class="form-label">اسم المستخدم</label>
+          <input type="text" id="login-username" class="input" placeholder="أدخل اسم المستخدم" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <input type="password" id="login-password" class="input" placeholder="••••" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-full" style="padding:12px; font-size:0.95rem;">
+          🔓 دخول بالرقم السري
+        </button>
+      </form>
+
+      <button type="button" onclick="loginWithFingerprint()" class="btn-fingerprint">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.1">
+          <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+        </svg>
+        <span>تسجيل / الدخول بالبصمة 👆</span>
+      </button>
+
+      <div id="fingerprint-hint" class="text-xs text-muted mt-2">
+        الافتراضي: <strong>admin</strong> / <strong>1234</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP HEADER -->
+  <header class="app-header">
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span style="background:#fff;color:var(--primary);font-weight:900;padding:2px 8px;border-radius:8px;font-size:0.85rem;">WE</span>
+          <span class="font-extrabold text-base">إدارة الباقات والخطوط</span>
+        </div>
+        <div class="text-xs" style="opacity:0.92;margin-top:2px;" id="header-status-label">يعمل أوفلاين بالكامل</div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="openAddMonthModal()" class="btn btn-xs" style="background:rgba(255,255,255,0.22);color:#fff;border:1px solid rgba(255,255,255,0.35);">
+          + شهر
+        </button>
+        <button onclick="lockApp()" class="btn btn-xs" style="background:rgba(239,68,68,0.88);color:#fff;border:1px solid rgba(255,255,255,0.3);" title="قفل التطبيق">
+          🔒 قفل
+        </button>
+      </div>
+    </div>
+
+    <div class="month-bar">
+      <button class="month-nav-btn" onclick="stepMonth(-1)" title="الشهر السابق">&#9654;</button>
+      <select id="month-selector" class="month-select" onchange="selectMonth(this.value)"></select>
+      <button class="month-nav-btn" onclick="stepMonth(1)" title="الشهر التالي">&#9664;</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-content" class="container"></main>
+
+  <!-- BOTTOM NAVIGATION (5 TABS) -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" data-tab="distribution" onclick="switchTab('distribution')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+      <span>التوزيع</span>
+    </button>
+    <button class="nav-btn" data-tab="smart" onclick="switchTab('smart')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>اقتراح الذكاء</span>
+    </button>
+    <button class="nav-btn" data-tab="payments" onclick="switchTab('payments')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>الدفع</span>
+    </button>
+    <button class="nav-btn" data-tab="manage" onclick="switchTab('manage')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      <span>العملاء والإحصائيات</span>
+    </button>
+  </nav>
+
+  <div id="modal-root" class="hidden"></div>
+
+  <script>
+    /* ==========================================================================
+       1. DATA INITIALIZATION & STORAGE COMPATIBILITY
+       ========================================================================== */
+    const STORAGE_KEY = 'we_manager_pro_clean_v5';
+    const LEGACY_KEYS = ['we_manager_pro_final_v4', 'we_manager_pro_final_v3', 'we_manager_pro_final_v2'];
+
+    const ARABIC_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    function formatMonthId(year, monthNum) {
+      return `${year}-${String(monthNum).padStart(2, '0')}`;
+    }
+
+    function formatMonthLabel(monthId) {
+      const [y, m] = monthId.split('-').map(Number);
+      return `${ARABIC_MONTHS[m - 1]} ${y}`;
+    }
+
+    function createEmptyMonthRecord(monthId) {
+      return {
+        id: monthId,
+        isArchived: false,
+        archivedAt: null,
+        snapshot: null,
+        distributions: {},
+        merchantAssigned: {},
+        merchantPaid: {},
+        paidAmounts: {},
+        topUp: 0,
+        notes: ''
+      };
+    }
+
+    function createPreloadedState() {
+      const marId = '2026-03';
+      const aprId = '2026-04';
+      const mayId = '2026-05';
+
+      const marRecord = createEmptyMonthRecord(marId);
+      marRecord.distributions = {
+        line_1: ['c20', 'c18', 'c16', 'c5', 'c8', null],
+        line_2: ['c10', 'c4', 'c6', null, 'c7', 'c12']
+      };
+      marRecord.paidAmounts = {
+        c1: 190, c2: 190, c3: 190, c4: 280, c5: 280, c6: 280, c7: 280, c8: 280,
+        c9: 280, c10: 350, c11: 350, c12: 350, c13: 350, c14: 350, c15: 350,
+        c16: 430, c17: 430, c18: 430, c19: 510, c20: 590
+      };
+
+      const aprRecord = createEmptyMonthRecord(aprId);
+      aprRecord.distributions = {
+        line_1: ['c18', 'c16', 'c19', 'c5', 'c14', 'c8'],
+        line_2: ['c4', 'c10', 'c12', 'c6', 'c7', 'c1']
+      };
+      aprRecord.paidAmounts = {
+        c1: 190, c4: 280, c5: 280, c6: 280, c7: 280, c8: 280,
+        c10: 350, c12: 350, c14: 350, c16: 430, c18: 430, c19: 510
+      };
+
+      const mayRecord = createEmptyMonthRecord(mayId);
+
+      const state = {
+        auth: {
+          username: 'admin',
+          password: '1234',
+          biometricEnabled: false,
+          credentialId: null
+        },
+        packages: [
+          { gb: 10, price: 190 },
+          { gb: 15, price: 240 },
+          { gb: 20, price: 280 },
+          { gb: 25, price: 310 },
+          { gb: 30, price: 350 },
+          { gb: 40, price: 430 },
+          { gb: 50, price: 510 },
+          { gb: 60, price: 590 },
+          { gb: 80, price: 750 },
+          { gb: 90, price: 860 }
+        ],
+        lines: [
+          { id: 'line_1', name: 'خط 1', capacityGb: 130, monthlyCost: 1695, maxSlots: 6 },
+          { id: 'line_2', name: 'خط 2', capacityGb: 200, monthlyCost: 1695, maxSlots: 6 }
+        ],
+        customers: [
+          { id: 'c1', name: 'ماجد نبيل', phone: '01559799514', gb: 10, active: true, notes: '' },
+          { id: 'c2', name: 'تبع بهاء', phone: '01501285368', gb: 10, active: true, notes: '01270874522' },
+          { id: 'c3', name: 'صاحب وليد', phone: '01559970344', gb: 10, active: true, notes: '01032100961' },
+          { id: 'c4', name: 'ماما بسنت', phone: '01559211991', gb: 20, active: true, notes: '01211446026' },
+          { id: 'c5', name: 'موسي تقي', phone: '01210620466', gb: 20, active: true, notes: '' },
+          { id: 'c6', name: 'جرجس مجدي', phone: '01551490962', gb: 20, active: true, notes: '01229796189' },
+          { id: 'c7', name: 'ثروت عبد الحميد', phone: '01007277910', gb: 20, active: true, notes: '01271316666' },
+          { id: 'c8', name: 'يارا محمد', phone: '01550438938', gb: 20, active: true, notes: '' },
+          { id: 'c9', name: 'ام كريم', phone: '01550571238', gb: 20, active: true, notes: '' },
+          { id: 'c10', name: 'بسنت', phone: '01554598345', gb: 30, active: true, notes: '01211446026' },
+          { id: 'c11', name: 'محمد وليد', phone: '01550505141', gb: 30, active: true, notes: '01032100961' },
+          { id: 'c12', name: 'بهاء شركه', phone: '01270874522', gb: 30, active: true, notes: '01270874522' },
+          { id: 'c13', name: 'كريم احمد', phone: '01555971906', gb: 30, active: true, notes: '' },
+          { id: 'c14', name: 'عاصم تبع موسي', phone: '01508949210', gb: 30, active: true, notes: '' },
+          { id: 'c15', name: 'صاحبه كريم', phone: '01508134906', gb: 30, active: true, notes: '' },
+          { id: 'c16', name: 'علي شعروي', phone: '01554269735', gb: 40, active: true, notes: '' },
+          { id: 'c17', name: 'صاحب كريم', phone: '01508898086', gb: 40, active: true, notes: '' },
+          { id: 'c18', name: 'ساندي تبع بسنت', phone: '01553500164', gb: 40, active: true, notes: '01026086836' },
+          { id: 'c19', name: 'ياسر احمد', phone: '01554914944', gb: 50, active: true, notes: '01208481974' },
+          { id: 'c20', name: 'احمد منصور', phone: '01551492099', gb: 60, active: true, notes: '01201029443' },
+          { id: 'c21', name: 'اخو وليد', phone: '01505333163', gb: 10, active: false, notes: '01210131965' },
+          { id: 'c22', name: 'عمر أيمن', phone: '01515815169', gb: 10, active: false, notes: '01122515169' },
+          { id: 'c23', name: 'تبع موسي', phone: '01551422927', gb: 10, active: false, notes: '' },
+          { id: 'c24', name: 'ام يزين', phone: '01509028895', gb: 10, active: false, notes: '01205074021' }
+        ],
+        activeMonthId: aprId,
+        months: {
+          [marId]: marRecord,
+          [aprId]: aprRecord,
+          [mayId]: mayRecord
+        }
+      };
+
+      const tempPrev = appState;
+      appState = state;
+      const marSnap = getMonthMetrics(marId);
+      marRecord.isArchived = true;
+      marRecord.archivedAt = new Date().toISOString();
+      marRecord.snapshot = JSON.parse(JSON.stringify(marSnap));
+      appState = tempPrev;
+
+      return state;
+    }
+
+    let appState = null;
+    appState = loadState();
+
+    let currentTab = 'dashboard';
+    let paymentSearch = '';
+    let paymentFilter = 'all';
+    let customerSearch = '';
+    let smartScope = 'unassigned';
+    let manageSubView = 'stats';
+    let isAuthenticated = false;
+
+    function sanitizeState(parsed) {
+      if (!parsed || typeof parsed !== 'object') return createPreloadedState();
+      if (!parsed.auth || typeof parsed.auth !== 'object') {
+        parsed.auth = { username: 'admin', password: '1234', biometricEnabled: false, credentialId: null };
+      } else {
+        if (!parsed.auth.username) parsed.auth.username = 'admin';
+        if (!parsed.auth.password) parsed.auth.password = '1234';
+      }
+      if (!Array.isArray(parsed.lines) || parsed.lines.length === 0) {
+        parsed.lines = [
+          { id: 'line_1', name: 'خط 1', capacityGb: 130, monthlyCost: 1695, maxSlots: 6 },
+          { id: 'line_2', name: 'خط 2', capacityGb: 200, monthlyCost: 1695, maxSlots: 6 }
+        ];
+      }
+      if (!Array.isArray(parsed.packages)) {
+        parsed.packages = [
+          { gb: 10, price: 190 }, { gb: 15, price: 240 }, { gb: 20, price: 280 },
+          { gb: 25, price: 310 }, { gb: 30, price: 350 }, { gb: 40, price: 430 },
+          { gb: 50, price: 510 }, { gb: 60, price: 590 }, { gb: 80, price: 750 }, { gb: 90, price: 860 }
+        ];
+      }
+      if (!Array.isArray(parsed.customers)) parsed.customers = [];
+      if (!parsed.months || typeof parsed.months !== 'object') {
+        parsed.months = { '2026-04': createEmptyMonthRecord('2026-04') };
+      }
+      Object.values(parsed.months).forEach(m => {
+        if (!m.distributions) m.distributions = {};
+        if (!m.merchantAssigned) m.merchantAssigned = {};
+        if (!m.merchantPaid) m.merchantPaid = {};
+        if (!m.paidAmounts) m.paidAmounts = {};
+        if (m.snapshot && typeof m.snapshot === 'object') {
+          if (m.snapshot.totalDealerDiff === undefined || m.snapshot.totalDealerDiff === null || Number.isNaN(Number(m.snapshot.totalDealerDiff))) {
+            m.snapshot.totalDealerDiff = Number(m.snapshot.dealerProfit || 0) || 0;
+          }
+        }
+      });
+      if (!parsed.activeMonthId || !parsed.months[parsed.activeMonthId]) {
+        parsed.activeMonthId = Object.keys(parsed.months).sort()[0];
+      }
+      return parsed;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return sanitizeState(JSON.parse(raw));
+        }
+        for (const oldKey of LEGACY_KEYS) {
+          const oldRaw = localStorage.getItem(oldKey);
+          if (oldRaw) {
+            const migrated = sanitizeState(JSON.parse(oldRaw));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        }
+        const fresh = createPreloadedState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+        return fresh;
+      } catch (e) {
+        return createPreloadedState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    /* ==========================================================================
+       1.5 AUTHENTICATION & WEBAUTHN BIOMETRIC (FINGERPRINT) ENGINE
+       ========================================================================== */
+    function bufferToBase64Url(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64UrlToBuffer(base64url) {
+      const base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = base64.length % 4 ? '='.repeat(4 - (base64.length % 4)) : '';
+      const binary = atob(base64 + pad);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    function unlockApp() {
+      isAuthenticated = true;
+      document.getElementById('lock-screen').classList.add('hidden');
+      document.getElementById('login-error-box').classList.add('hidden');
+      renderAll();
+    }
+
+    function lockApp() {
+      isAuthenticated = false;
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-error-box').classList.add('hidden');
+      document.getElementById('lock-screen').classList.remove('hidden');
+      showToast('تم قفل التطبيق 🔒');
+    }
+
+    function handlePasswordLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error-box');
+
+      if (u === appState.auth.username && p === appState.auth.password) {
+        unlockApp();
+        showToast(`أهلاً بك يا ${u}`);
+      } else {
+        errBox.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    async function registerFingerprintForDevice() {
+      if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) {
+        showToast('متصفحك أو وضع المعاينة الحالي لا يدعم مستشعر البصمة');
+        return;
+      }
+      try {
+        const challenge = new Uint8Array(32);
+        window.crypto.getRandomValues(challenge);
+        const userId = new Uint8Array(16);
+        window.crypto.getRandomValues(userId);
+
+        const credential = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'ZOZ-GOLD' },
+            user: {
+              id: userId,
+              name: appState.auth.username || 'admin',
+              displayName: appState.auth.username || 'Admin'
+            },
+            pubKeyCredParams: [
+              { type: 'public-key', alg: -7 },
+              { type: 'public-key', alg: -257 }
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              userVerification: 'required'
+            },
+            timeout: 60000
+          }
+        });
+
+        if (credential && credential.rawId) {
+          appState.auth.credentialId = bufferToBase64Url(credential.rawId);
+          appState.auth.biometricEnabled = true;
+          saveState();
+          renderAll();
+          showToast('تم تفعيل وربط البصمة بهذا الجهاز بنجاح! 👆');
+        }
+      } catch (err) {
+        showToast('تعذر تفعيل البصمة (تأكد من فتح الملف عبر HTTPS أو كروم على الهاتف)');
+      }
+    }
+
+    async function loginWithFingerprint() {
+      const errBox = document.getElementById('login-error-box');
+      if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.get) {
+        errBox.textContent = 'البصمة غير مدعومة في وضع المعاينة الحالي — استخدم الرقم السري.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        if (!appState.auth.biometricEnabled || !appState.auth.credentialId) {
+          await registerFingerprintForDevice();
+          if (appState.auth.biometricEnabled) {
+            unlockApp();
+          } else {
+            errBox.textContent = 'يرجى الدخول بالرقم السري أولاً وتفعيل البصمة من الإعدادات.';
+            errBox.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const challenge = new Uint8Array(32);
+        window.crypto.getRandomValues(challenge);
+
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{
+              id: base64UrlToBuffer(appState.auth.credentialId),
+              type: 'public-key'
+            }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+
+        if (assertion) {
+          unlockApp();
+          showToast('تم التحقق من البصمة بنجاح 👆');
+        }
+      } catch (err) {
+        errBox.textContent = 'لم يتم التحقق من البصمة أو أن المتصفح يمنع البصمة في وضع المعاينة.';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    /* ==========================================================================
+       2. HELPERS: PRICING, PAYMENT DOTS, CLIPBOARD & WHATSAPP
+       ========================================================================== */
+    function getPackagePrice(gb) {
+      const pkg = appState.packages.find(p => Number(p.gb) === Number(gb));
+      return pkg ? Number(pkg.price) : 0;
+    }
+
+    function getCustomerPaymentInfo(monthRecord, customer) {
+      const due = getPackagePrice(customer.gb);
+      if (!monthRecord.paidAmounts) monthRecord.paidAmounts = {};
+
+      let paid = 0;
+      if (monthRecord.paidAmounts[customer.id] !== undefined) {
+        paid = Number(monthRecord.paidAmounts[customer.id]) || 0;
+      } else if (monthRecord.payments && monthRecord.payments[customer.id]) {
+        paid = due;
+      }
+
+      const remaining = Math.max(0, due - paid);
+      let status = 'unpaid';
+      if (due > 0 && paid >= due) status = 'paid';
+      else if (paid > 0 && paid < due) status = 'partial';
+
+      return { status, paid, due, remaining };
+    }
+
+    function copyPhoneNumber(phone, customerName = '') {
+      const cleanPhone = String(phone || '').trim();
+      if (!cleanPhone) {
+        showToast('لا يوجد رقم هاتف مسجل');
+        return;
+      }
+      const textArea = document.createElement('textarea');
+      textArea.value = cleanPhone;
+      textArea.style.position = 'fixed';
+      textArea.style.top = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`تم نسخ الرقم: ${cleanPhone}${customerName ? ' (' + customerName + ')' : ''}`);
+      } catch (err) {
+        showToast(`الرقم: ${cleanPhone}`);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function getWhatsAppTargetPhone(customer) {
+      const notesMatch = String(customer.notes || '').match(/01[0125]\d{8}/);
+      const rawPhone = notesMatch ? notesMatch[0] : String(customer.phone || '').replace(/\D/g, '');
+      if (!rawPhone) return '';
+      if (rawPhone.startsWith('20')) return rawPhone;
+      return rawPhone.startsWith('0') ? '2' + rawPhone : rawPhone;
+    }
+
+    function setCustomerWhatsAppType(customerId, value) {
+      const customer = appState.customers.find(c => c.id === customerId);
+      if (!customer) return;
+      customer.whatsappType = value === 'business' ? 'business' : 'normal';
+      saveState();
+      showToast(customer.whatsappType === 'business' ? 'تم اختيار WhatsApp Business لهذا العميل' : 'تم اختيار واتساب العادي لهذا العميل');
+    }
+
+    function customerWhatsAppSelector(customer) {
+      const selected = customer.whatsappType === 'business' ? 'business' : 'normal';
+      return `<select aria-label="تطبيق واتساب للعميل" title="اختار تطبيق واتساب لهذا العميل" class="input" style="width:auto;min-width:112px;max-width:132px;padding:5px 7px;font-size:11px;height:32px" onchange="setCustomerWhatsAppType('${customer.id}',this.value)">
+        <option value="normal" ${selected === 'normal' ? 'selected' : ''}>واتساب العادي</option>
+        <option value="business" ${selected === 'business' ? 'selected' : ''}>واتساب Business</option>
+      </select>`;
+    }
+
+    function openWhatsAppForCustomer(customerId, isPaymentTab = false) {
+      const customer = appState.customers.find(c => c.id === customerId);
+      if (!customer) return;
+
+      const waPhone = getWhatsAppTargetPhone(customer);
+      if (!waPhone) {
+        showToast('لا يوجد رقم واتساب صالح لهذا العميل');
+        return;
+      }
+
+      const firstName = String(customer.name || '').trim().split(/\s+/)[0] || customer.name;
+      const price = getPackagePrice(customer.gb);
+      let msg = `اهلا بيك يا ا / ${firstName} تم تجديد الباقه علما بأن تكلفه الباقه ${price} ج.م`;
+
+      if (isPaymentTab) {
+        const mRec = appState.months[appState.activeMonthId];
+        const pInfo = getCustomerPaymentInfo(mRec, customer);
+        if (pInfo.status === 'partial') {
+          msg = `اهلا بيك يا ا / ${firstName} تم تجديد الباقه علما بأن تكلفه الباقه ${price} ج.م (مدفوع ${pInfo.paid} ج.م والمتبقي ${pInfo.remaining} ج.م)`;
+        }
+      }
+
+      const encodedMsg = encodeURIComponent(msg);
+      const appType = customer.whatsappType === 'business' ? 'business' : 'normal';
+      const packageName = appType === 'business' ? 'com.whatsapp.w4b' : 'com.whatsapp';
+
+      // Android Chrome: target the exact installed WhatsApp app.
+      // Other platforms fall back to the universal WhatsApp link.
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        const fallbackUrl = `https://wa.me/${waPhone}?text=${encodedMsg}`;
+        const intentUrl = `intent://send?phone=${waPhone}&text=${encodedMsg}#Intent;scheme=whatsapp;package=${packageName};S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
+        window.location.href = intentUrl;
+      } else {
+        window.location.href = `https://wa.me/${waPhone}?text=${encodedMsg}`;
+      }
+    }
+
+
+    /* ==========================================================================
+       INVOICES: printable PDF + high-quality PNG share
+       ========================================================================== */
+    function invoiceDateValue(date) {
+      const d = new Date(date);
+      return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+    }
+
+    function invoiceEscape(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function invoiceDefaults() {
+      const [year, month] = appState.activeMonthId.split('-').map(Number);
+      const first = `${year}-${String(month).padStart(2, '0')}-01`;
+      const lastDay = new Date(year, month, 0).getDate();
+      const last = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+      return { first, last };
+    }
+
+    function openInvoiceModal(customerId) {
+      const c = appState.customers.find(x => x.id === customerId);
+      if (!c) return;
+      const dates = invoiceDefaults();
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-2">🧾 فاتورة اشتراك باقة إنترنت</h3>
+        <p class="text-xs text-muted mb-3">ZOZ-GOLD • ${invoiceEscape(formatMonthLabel(appState.activeMonthId))}</p>
+        <div class="form-group">
+          <label class="form-label">من تاريخ</label>
+          <input type="date" id="invoice-from" class="input" value="${dates.first}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">إلى تاريخ</label>
+          <input type="date" id="invoice-to" class="input" value="${dates.last}">
+        </div>
+        <div class="card" style="background:#faf7ff;border:1px solid #e5d5f5">
+          <div class="font-extrabold">${invoiceEscape(c.name)}</div>
+          <div class="text-xs text-muted mt-1">${invoiceEscape(c.phone || 'لا يوجد رقم مسجل')}</div>
+          <div class="mt-2 text-sm">الباقة: <strong>${Number(c.gb)} جيجا</strong></div>
+          <div class="text-sm">السعر: <strong>${getPackagePrice(c.gb)} جنيه</strong></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="printCustomerInvoice('${c.id}')" class="btn btn-primary w-full">📄 حفظ / طباعة PDF</button>
+          <button onclick="sendInvoiceToWhatsApp('${c.id}')" class="btn btn-success w-full">📲 إرسال للعميل على واتساب مباشرة</button>
+          <button onclick="shareCustomerInvoiceImage('${c.id}')" class="btn btn-outline w-full">🖼️ مشاركة صورة الفاتورة</button>
+          <button onclick="downloadCustomerInvoiceImage('${c.id}')" class="btn btn-outline w-full">تنزيل صورة الفاتورة</button>
+          <button onclick="closeModal()" class="btn btn-outline w-full">إغلاق</button>
+        </div>
+        <p class="text-xs text-muted mt-2">تقدر تعدّل تاريخ الصلاحية. زر مشاركة الصورة يفتح قائمة المشاركة بصورة الفاتورة نفسها، ومنها اختار واتساب أو WhatsApp Business ثم العميل.</p>
+      `);
+    }
+
+    function sendInvoiceToWhatsApp(customerId) {
+      const customer = appState.customers.find(c => c.id === customerId);
+      const data = getInvoiceData(customerId);
+      if (!customer || !data) return;
+      const phone = getWhatsAppTargetPhone(customer);
+      if (!phone) {
+        showToast('سجّل رقم هاتف العميل أولاً');
+        return;
+      }
+      const message = `فاتورة اشتراك ZOZ-GOLD
+اسم العميل: ${data.name}
+رقم الهاتف: ${data.phone || '—'}
+الباقة: ${data.gb} جيجا
+السعر: ${data.price} جنيه
+الصلاحية: من ${data.from} حتى ${data.to}`;
+      const encoded = encodeURIComponent(message);
+      const packageName = customer.whatsappType === 'business' ? 'com.whatsapp.w4b' : 'com.whatsapp';
+      const fallback = `https://wa.me/${phone}?text=${encoded}`;
+      if (/Android/i.test(navigator.userAgent)) {
+        window.location.href = `intent://send?phone=${phone}&text=${encoded}#Intent;scheme=whatsapp;package=${packageName};S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
+      } else {
+        window.location.href = fallback;
+      }
+    }
+
+    function getInvoiceData(customerId) {
+      const c = appState.customers.find(x => x.id === customerId);
+      if (!c) throw new Error('العميل غير موجود');
+      const from = document.getElementById('invoice-from').value;
+      const to = document.getElementById('invoice-to').value;
+      if (!from || !to || from > to) {
+        showToast('راجع تاريخ بداية ونهاية صلاحية الباقة');
+        return null;
+      }
+      return {
+        name: c.name || '',
+        phone: c.phone || '',
+        gb: Number(c.gb) || 0,
+        price: getPackagePrice(c.gb),
+        from: invoiceDateValue(from + 'T00:00:00'),
+        to: invoiceDateValue(to + 'T00:00:00')
+      };
+    }
+
+    function invoiceSvg(data) {
+      const e = invoiceEscape;
+      const safeName = e(`أ/ ${data.name || '—'}`);
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35145f"/><stop offset="1" stop-color="#7940b5"/></linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset="1" stop-color="#d7a83e"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+        </defs>
+        <rect width="1080" height="1440" fill="#f7f3fb"/>
+        <rect x="35" y="35" width="1010" height="1370" rx="38" fill="#fff" stroke="#e6d9f2" stroke-width="4"/>
+        <!-- wide circular brand watermark -->
+        <ellipse cx="540" cy="865" rx="475" ry="205" fill="none" stroke="#6b3a9b" stroke-width="15" opacity=".12"/>
+        <ellipse cx="540" cy="865" rx="445" ry="178" fill="none" stroke="#6b3a9b" stroke-width="5" opacity=".10"/>
+        <text x="540" y="915" fill="#6b3a9b" opacity=".16" font-size="158" font-weight="900" text-anchor="middle" letter-spacing="2">ZOZ-GOLD</text>
+        <path d="M35 75 Q35 35 75 35 H1005 Q1045 35 1045 75 V350 H35Z" fill="url(#g)"/>
+        <!-- simple custom crown + connectivity logo -->
+        <g transform="translate(540 105)" stroke="url(#gold)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-54 8 L-38 -22 L-12 -2 L0 -34 L12 -2 L38 -22 L54 8 L44 31 H-44Z"/>
+          <path d="M-35 45 H35"/><circle cx="-38" cy="-22" r="4" fill="#f5d887"/><circle cx="0" cy="-34" r="4" fill="#f5d887"/><circle cx="38" cy="-22" r="4" fill="#f5d887"/>
+        </g>
+        <text x="540" y="205" fill="#fff" font-size="68" font-weight="900" text-anchor="middle" letter-spacing="1">ZOZ-GOLD</text>
+        <text x="540" y="265" fill="#fff" font-size="39" font-weight="700" text-anchor="middle">فاتورة اشتراك باقة إنترنت</text>
+        <text x="540" y="315" fill="#eee4f7" font-size="27" text-anchor="middle" letter-spacing="1">INTERNET PACKAGE INVOICE</text>
+
+        <rect x="95" y="390" width="890" height="190" rx="24" fill="#fbf9fd" stroke="#eee6f5" stroke-width="2"/>
+        <text x="540" y="440" fill="#64748b" font-size="29" text-anchor="middle">اسم العميل</text>
+        <text x="540" y="520" fill="#1e293b" font-size="32" font-weight="900" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" textLength="800" lengthAdjust="spacingAndGlyphs">${safeName}</text>
+
+        <rect x="95" y="610" width="890" height="145" rx="24" fill="#fbf9fd" stroke="#eee6f5" stroke-width="2"/>
+        <text x="540" y="660" fill="#64748b" font-size="28" text-anchor="middle">رقم هاتف العميل</text>
+        <text x="540" y="715" fill="#1e293b" font-size="41" font-weight="700" text-anchor="middle">${e(data.phone || '—')}</text>
+
+        <rect x="95" y="785" width="425" height="160" rx="22" fill="#ffffff" fill-opacity=".38" stroke="#d9c9e8" stroke-opacity=".65" stroke-width="2"/>
+        <text x="307" y="835" fill="#64748b" font-size="28" text-anchor="middle">الباقة</text>
+        <text x="307" y="905" fill="#5c2d91" font-size="46" font-weight="800" text-anchor="middle">${e(data.gb)} جيجا</text>
+        <rect x="560" y="785" width="425" height="160" rx="22" fill="#ffffff" fill-opacity=".38" stroke="#c8e2d6" stroke-opacity=".7" stroke-width="2"/>
+        <text x="772" y="835" fill="#64748b" font-size="28" text-anchor="middle">السعر</text>
+        <text x="772" y="905" fill="#059669" font-size="46" font-weight="800" text-anchor="middle">${e(data.price)} جنيه</text>
+
+        <rect x="95" y="975" width="890" height="175" rx="25" fill="#f3ebf9"/>
+        <text x="540" y="1030" fill="#5c2d91" font-size="33" font-weight="700" text-anchor="middle">صلاحية الباقة</text>
+        <text x="540" y="1100" fill="#1e293b" font-size="37" font-weight="800" text-anchor="middle">من ${e(data.from)} حتى ${e(data.to)}</text>
+
+        <path d="M120 1190 H960" stroke="#e8e0ef" stroke-width="3"/>
+        <text x="540" y="1235" fill="#5c2d91" font-size="27" font-weight="800" text-anchor="middle">للتواصل والدفع</text>
+        <!-- WhatsApp contact -->
+        <g transform="translate(310 1280)">
+          <circle cx="0" cy="0" r="22" fill="#25D366"/>
+          <path d="M-10 14 L-7 6 A13 13 0 1 1 -2 11Z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/>
+          <text x="38" y="10" fill="#243044" font-size="30" font-weight="700" text-anchor="start">01558272756</text>
+        </g>
+        <!-- InstaPay -->
+        <g transform="translate(310 1340)">
+          <circle cx="0" cy="0" r="22" fill="#6b3a9b"/>
+          <path d="M-10 -7 H10 M-10 0 H7 M-10 7 H4" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="38" y="10" fill="#243044" font-size="30" font-weight="700" text-anchor="start">InstaPay: 01227279988</text>
+        </g>
+        <text x="540" y="1380" fill="#8b8492" font-size="19" text-anchor="middle">شكراً لاختيارك ZOZ-GOLD</text>
+      </svg>`;
+    }
+
+    function invoiceSvgBlob(data) {
+      return new Blob([invoiceSvg(data)], { type: 'image/svg+xml;charset=utf-8' });
+    }
+
+    async function invoicePngBlob(data) {
+      const svgBlob = invoiceSvgBlob(data);
+      const url = URL.createObjectURL(svgBlob);
+      try {
+        const img = new Image();
+        img.src = url;
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1440;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        return await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 1));
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function printCustomerInvoice(customerId) {
+      const data = getInvoiceData(customerId);
+      if (!data) return;
+      const popup = window.open('', '_blank');
+      if (!popup) {
+        showToast('اسمح بفتح نافذة الفاتورة من إعدادات المتصفح');
+        return;
+      }
+      const svg = invoiceSvg(data);
+      popup.document.open();
+      popup.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فاتورة ${invoiceEscape(data.name)}</title><style>body{margin:0;background:#eee;display:flex;justify-content:center}svg{width:min(100%,700px);height:auto}@media print{body{background:#fff}svg{width:100%;max-width:none}}</style></head><body>${svg}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
+<script>
+  // Register the offline app shell on the hosted site.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+
+</body></html>`);
+      popup.document.close();
+    }
+
+    async function downloadCustomerInvoiceImage(customerId) {
+      try {
+        const data = getInvoiceData(customerId);
+        if (!data) return;
+        const blob = await invoicePngBlob(data);
+        if (!blob) throw new Error('تعذر إنشاء الصورة');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ZOZ-GOLD-Invoice-${Date.now()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('تم تجهيز صورة الفاتورة');
+      } catch (err) {
+        showToast('تعذر إنشاء صورة الفاتورة على هذا المتصفح');
+      }
+    }
+
+    async function shareCustomerInvoiceImage(customerId) {
+      try {
+        const data = getInvoiceData(customerId);
+        if (!data) return;
+        const blob = await invoicePngBlob(data);
+        if (!blob) throw new Error('تعذر إنشاء الصورة');
+
+        const file = new File([blob], `ZOZ-GOLD-Invoice-${Date.now()}.png`, { type: 'image/png' });
+
+        // Share the actual image file through Android's native share sheet.
+        // The user can choose WhatsApp / WhatsApp Business and then the recipient.
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `فاتورة ZOZ-GOLD - ${data.name}`,
+            text: `فاتورة اشتراك ZOZ-GOLD للعميل ${data.name}`
+          });
+          showToast('تم فتح مشاركة صورة الفاتورة');
+          return;
+        }
+
+        // Fallback for browsers that cannot share image files.
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ZOZ-GOLD-Invoice-${Date.now()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast('المتصفح لا يدعم مشاركة الصور مباشرة؛ تم تنزيل الصورة بدلًا من ذلك');
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast('تعذر فتح مشاركة صورة الفاتورة؛ جرّب فتح التطبيق من Chrome');
+      }
+    }
+
+    const ICON_COPY = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const ICON_WA = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+    const ICON_EDIT = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+
+    /* ==========================================================================
+       3. MONTH METRICS & CALCULATION ENGINE
+       ========================================================================== */
+    function getSortedMonthIds() {
+      return Object.keys(appState.months).sort();
+    }
+
+    function ensureMonthSlots(monthRecord) {
+      if (!monthRecord.merchantAssigned) monthRecord.merchantAssigned = {};
+      if (!monthRecord.merchantPaid) monthRecord.merchantPaid = {};
+      appState.lines.forEach(line => {
+        if (!Array.isArray(monthRecord.distributions[line.id])) {
+          monthRecord.distributions[line.id] = Array(line.maxSlots).fill(null);
+        } else {
+          const cur = monthRecord.distributions[line.id];
+          if (cur.length < line.maxSlots) {
+            monthRecord.distributions[line.id] = [...cur, ...Array(line.maxSlots - cur.length).fill(null)];
+          } else if (cur.length > line.maxSlots) {
+            monthRecord.distributions[line.id] = cur.slice(0, line.maxSlots);
+          }
+        }
+      });
+    }
+
+    function getMonthMetrics(monthId) {
+      const mRec = appState.months[monthId];
+      if (!mRec) return null;
+
+      if (mRec.isArchived && mRec.snapshot) {
+        const safeDealerDiff = Number(mRec.snapshot.totalDealerDiff ?? mRec.snapshot.dealerProfit ?? 0) || 0;
+        const safeLinesSales = Number(mRec.snapshot.totalLinesSales || 0) || 0;
+        const safeLinesCost = Number(mRec.snapshot.totalLinesCost || 0) || 0;
+        const safeNetProfit = Number(mRec.snapshot.netProfit ?? (safeLinesSales + safeDealerDiff - safeLinesCost)) || 0;
+        return {
+          ...mRec.snapshot,
+          monthId,
+          isArchived: true,
+          totalLinesSales: safeLinesSales,
+          totalLinesCost: safeLinesCost,
+          totalDealerDiff: safeDealerDiff,
+          netProfit: safeNetProfit,
+          notes: mRec.notes || ''
+        };
+      }
+
+      ensureMonthSlots(mRec);
+      const activeCustomers = appState.customers.filter(c => c.active);
+      const assignedIds = new Set();
+
+      const lineDetails = appState.lines.map(line => {
+        const slots = mRec.distributions[line.id] || [];
+        let usedGb = 0;
+        let lineSales = 0;
+        let filledCount = 0;
+
+        const resolvedSlots = slots.map((custId, idx) => {
+          if (!custId) return { index: idx, customer: null, gb: 0, price: 0 };
+          const cust = activeCustomers.find(c => c.id === custId);
+          if (!cust) return { index: idx, customer: null, gb: 0, price: 0 };
+
+          assignedIds.add(cust.id);
+          const price = getPackagePrice(cust.gb);
+          usedGb += Number(cust.gb);
+          lineSales += price;
+          filledCount++;
+          return { index: idx, customer: cust, gb: Number(cust.gb), price };
+        });
+
+        return {
+          ...line,
+          slots: resolvedSlots,
+          usedGb,
+          remainingGb: Number(line.capacityGb) - usedGb,
+          lineSales,
+          filledCount
+        };
+      });
+
+      const unassignedCustomers = activeCustomers
+        .filter(c => !assignedIds.has(c.id))
+        .map(c => {
+          const clientPrice = getPackagePrice(c.gb);
+          const isSentToDealer = Boolean(mRec.merchantAssigned[c.id]) || (Number(mRec.merchantPaid[c.id]) > 0);
+          const dealerPrice = mRec.merchantPaid[c.id] !== undefined ? Number(mRec.merchantPaid[c.id]) : clientPrice;
+          const diff = isSentToDealer ? (clientPrice - dealerPrice) : 0;
+          return { customer: c, gb: Number(c.gb), clientPrice, isSentToDealer, dealerPrice, diff };
+        });
+
+      const dealerCustomers = unassignedCustomers.filter(i => i.isSentToDealer);
+      const waitingCustomers = unassignedCustomers.filter(i => !i.isSentToDealer);
+
+      const totalLinesSales = lineDetails.reduce((acc, l) => acc + l.lineSales, 0);
+      const totalLinesCost = lineDetails.reduce((acc, l) => acc + Number(l.monthlyCost), 0);
+      const totalDealerDiff = dealerCustomers.reduce((acc, d) => acc + d.diff, 0);
+      const topUp = Number(mRec.topUp || 0);
+      const netProfit = totalLinesSales + totalDealerDiff + topUp - totalLinesCost;
+
+      let paidCustomersCount = 0;
+      let unpaidCustomersCount = 0;
+      let totalCollectedAmount = 0;
+      let totalBilledAmount = 0;
+
+      activeCustomers.forEach(c => {
+        const pInfo = getCustomerPaymentInfo(mRec, c);
+        totalBilledAmount += pInfo.due;
+        totalCollectedAmount += pInfo.paid;
+        if (pInfo.status === 'paid') paidCustomersCount++;
+        else unpaidCustomersCount++;
+      });
+
+      return {
+        monthId,
+        isArchived: false,
+        activeCustomers,
+        lineDetails,
+        unassignedCustomers,
+        dealerCustomers,
+        waitingCustomers,
+        totalLinesSales,
+        totalLinesCost,
+        totalDealerDiff,
+        topUp,
+        netProfit,
+        paidCustomersCount,
+        unpaidCustomersCount,
+        totalCollectedAmount,
+        totalBilledAmount,
+        totalRemainingDebt: Math.max(0, totalBilledAmount - totalCollectedAmount),
+        notes: mRec.notes || ''
+      };
+    }
+
+    function selectMonth(monthId) {
+      if (!appState.months[monthId]) {
+        appState.months[monthId] = createEmptyMonthRecord(monthId);
+      }
+      appState.activeMonthId = monthId;
+      saveState();
+      renderAll();
+    }
+
+    function stepMonth(delta) {
+      const ids = getSortedMonthIds();
+      const idx = ids.indexOf(appState.activeMonthId);
+      if (idx + delta >= 0 && idx + delta < ids.length) {
+        selectMonth(ids[idx + delta]);
+      } else {
+        const [y, m] = appState.activeMonthId.split('-').map(Number);
+        let newM = m + delta;
+        let newY = y;
+        if (newM > 12) { newM = 1; newY++; }
+        if (newM < 1) { newM = 12; newY--; }
+        const nextId = formatMonthId(newY, newM);
+        selectMonth(nextId);
+        showToast(`تم فتح شهر ${formatMonthLabel(nextId)}`);
+      }
+    }
+
+    function openAddMonthModal() {
+      let yearOptions = '';
+      for (let y = 2025; y <= 2035; y++) {
+        yearOptions += `<option value="${y}" ${y === 2026 ? 'selected' : ''}>${y}</option>`;
+      }
+      let monthOptions = ARABIC_MONTHS.map((name, i) => `<option value="${i + 1}">${name}</option>`).join('');
+
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">فتح / إضافة شهر جديد</h3>
+        <div class="flex gap-2 mb-3">
+          <div class="w-full">
+            <label class="form-label">الشهر</label>
+            <select id="new-month-num" class="input">${monthOptions}</select>
+          </div>
+          <div class="w-full">
+            <label class="form-label">السنة</label>
+            <select id="new-month-year" class="input">${yearOptions}</select>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="confirmAddMonth()" class="btn btn-primary w-full">فتح الشهر</button>
+          <button onclick="closeModal()" class="btn btn-outline">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function confirmAddMonth() {
+      const m = Number(document.getElementById('new-month-num').value);
+      const y = Number(document.getElementById('new-month-year').value);
+      const id = formatMonthId(y, m);
+      closeModal();
+      selectMonth(id);
+      showToast(`تم الانتقال إلى ${formatMonthLabel(id)}`);
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION & HEADER RENDER
+       ========================================================================== */
+    function renderHeader() {
+      const sel = document.getElementById('month-selector');
+      const ids = getSortedMonthIds();
+      sel.innerHTML = ids.map(id => {
+        const m = appState.months[id];
+        return `<option value="${id}" ${id === appState.activeMonthId ? 'selected' : ''}>${formatMonthLabel(id)}${m.isArchived ? ' 🔒' : ''}</option>`;
+      }).join('');
+
+      const activeM = appState.months[appState.activeMonthId];
+      const statusEl = document.getElementById('header-status-label');
+      statusEl.innerHTML = activeM.isArchived
+        ? `🔒 شهر مقفول ومؤرشف (محمي من التعديل)`
+        : `🟢 شهر مفتوح • ${appState.customers.length} عميل مسجل`;
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      renderContent();
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderContent();
+    }
+
+    function renderContent() {
+      const container = document.getElementById('app-content');
+      const metrics = getMonthMetrics(appState.activeMonthId);
+
+      if (currentTab === 'dashboard') container.innerHTML = renderDashboard(metrics);
+      else if (currentTab === 'distribution') container.innerHTML = renderDistribution(metrics);
+      else if (currentTab === 'smart') container.innerHTML = renderSmartOptimizer(metrics);
+      else if (currentTab === 'payments') container.innerHTML = renderPayments(metrics);
+      else if (currentTab === 'manage') container.innerHTML = renderClientsAndStats(metrics);
+    }
+
+    /* ==========================================================================
+       5. TAB 1: DASHBOARD (الرئيسية - نظيفة ومتناسقة)
+       ========================================================================== */
+    function renderDashboard(metrics) {
+      const linesOverviewHtml = (metrics.lineDetails || []).map(line => {
+        const pct = line.capacityGb > 0 ? Math.min(100, Math.round((line.usedGb / line.capacityGb) * 100)) : 0;
+        const isOver = line.remainingGb < 0;
+        return `
+          <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-extrabold text-sm">${line.name}</span>
+                <span class="badge badge-primary" style="margin-right:6px;">${line.filledCount}/${line.maxSlots} مشترك</span>
+              </div>
+              <span class="text-xs font-extrabold ${isOver ? 'text-danger' : 'text-success'}">
+                ${isOver ? `تجاوز بـ ${Math.abs(line.remainingGb)} جيجا` : `متبقي ${line.remainingGb} جيجا`}
+              </span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${isOver ? 'over' : (pct >= 95 ? 'full' : '')}" style="width:${pct}%;"></div>
+            </div>
+            <div class="flex justify-between text-xs text-muted">
+              <span>السعة: <strong>${line.usedGb}</strong> / ${line.capacityGb} جيجا</span>
+              <span>تحصيل الخط: <strong class="text-primary">${line.lineSales.toLocaleString()} ج.م</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="text-xs text-muted font-bold">إجمالي المبيعات</div>
+            <div class="text-xl font-extrabold text-primary mt-1">${metrics.totalLinesSales.toLocaleString()} <span class="text-xs">ج.م</span></div>
+            <div class="text-xs text-muted mt-1">فرق التاجر: <strong>${metrics.totalDealerDiff >= 0 ? '+' : ''}${metrics.totalDealerDiff} ج.م</strong></div>
+          </div>
+
+          <div class="kpi-card danger">
+            <div class="text-xs text-muted font-bold">إجمالي التكلفة</div>
+            <div class="text-xl font-extrabold text-danger mt-1">${metrics.totalLinesCost.toLocaleString()} <span class="text-xs">ج.م</span></div>
+            <div class="text-xs text-muted mt-1">${appState.lines.length} خطوط رئيسية</div>
+          </div>
+
+          <div class="kpi-card warning">
+            <div class="text-xs text-muted font-bold">المتبقي تحصيله</div>
+            <div class="text-xl font-extrabold text-warning mt-1">${(metrics.totalRemainingDebt || 0).toLocaleString()} <span class="text-xs">ج.م</span></div>
+            <div class="text-xs text-muted mt-1">المحصّل: ${(metrics.totalCollectedAmount || 0).toLocaleString()} ج.م</div>
+          </div>
+
+          <div class="kpi-card ${metrics.unpaidCustomersCount > 0 ? 'danger' : 'success'}">
+            <div class="text-xs text-muted font-bold">غير المسددين</div>
+            <div class="text-xl font-extrabold ${metrics.unpaidCustomersCount > 0 ? 'text-danger' : 'text-success'} mt-1">
+              ${metrics.unpaidCustomersCount || 0} <span class="text-xs">عميل</span>
+            </div>
+            <div class="text-xs text-muted mt-1">مسدد بالكامل: ${metrics.paidCustomersCount || 0}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="text-sm font-extrabold mb-2">وصول سريع</div>
+          <div class="flex gap-2">
+            <button onclick="switchTab('distribution')" class="btn btn-primary w-full btn-sm">تسكين الخطوط</button>
+            <button onclick="switchTab('payments')" class="btn btn-soft w-full btn-sm">تحصيل الدفع</button>
+            <button onclick="switchTab('smart')" class="btn btn-outline w-full btn-sm">اقتراح الذكاء</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-extrabold">ملخص سعة الخطوط</h2>
+            ${!metrics.isArchived ? `<button onclick="openLineModal()" class="btn btn-soft btn-xs">+ خط جديد</button>` : ''}
+          </div>
+          ${linesOverviewHtml || '<p class="text-xs text-muted">شهر مؤرشف — راجع التفاصيل في تبويب الإحصائيات.</p>'}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       6. TAB 2: DISTRIBUTION (التوزيع والخطوط + واتساب + التاجر)
+       ========================================================================== */
+    function renderDistribution(metrics) {
+      const mRec = appState.months[appState.activeMonthId];
+
+      const linesCardsHtml = (metrics.lineDetails || []).map(line => {
+        const isOver = line.remainingGb < 0;
+        const slotsHtml = line.slots.map(slot => {
+          if (!slot.customer) {
+            return `
+              <div class="slot-item empty" onclick="${metrics.isArchived ? '' : `openSlotPicker('${line.id}', ${slot.index})`}">
+                <div class="flex items-center gap-2">
+                  <span class="badge badge-primary">#${slot.index + 1}</span>
+                  <span class="text-xs text-muted font-bold">خانة فارغة — اضغط لإضافة عميل</span>
+                </div>
+                ${!metrics.isArchived ? `<span class="text-primary font-extrabold">+</span>` : ''}
+              </div>
+            `;
+          }
+
+          const c = slot.customer;
+          const pInfo = getCustomerPaymentInfo(mRec, c);
+          const safePhone = (c.phone || '').replace(/'/g, "\\'");
+          const safeName = (c.name || '').replace(/'/g, "\\'");
+
+          return `
+            <div class="slot-item">
+              <div class="flex items-center gap-2">
+                <span class="status-dot ${pInfo.status}"></span>
+                <span class="badge badge-primary">#${slot.index + 1}</span>
+                <div class="full-client-name">${c.name}</div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 flex-wrap" style="padding-top:5px; border-top:1px dashed var(--border);">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-muted"><strong>${slot.gb} جيجا</strong> • <strong class="text-primary">${slot.price} ج.م</strong></span>
+                  ${!metrics.isArchived ? `
+                    <button type="button" onclick="openQuickPackageModal('${c.id}')" class="btn-edit-pkg" title="تعديل الباقة">${ICON_EDIT} تعديل</button>
+                  ` : ''}
+                </div>
+
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="copyPhoneNumber('${safePhone}', '${safeName}')" class="btn btn-copy-pill">${ICON_COPY} نسخ</button>
+                  <button type="button" onclick="openInvoiceModal('${c.id}')" class="btn btn-outline btn-xs">🧾 فاتورة</button>
+                  ${customerWhatsAppSelector(c)}
+                  <button type="button" onclick="openWhatsAppForCustomer('${c.id}', false)" class="btn btn-wa">${ICON_WA} واتساب</button>
+                  ${!metrics.isArchived ? `<button type="button" onclick="removeFromSlot('${line.id}', ${slot.index})" class="btn btn-danger btn-xs">×</button>` : ''}
+                </div>
+              </div>
+              ${pInfo.status === 'partial' ? `<div class="text-xs text-warning font-bold">مدفوع ${pInfo.paid} ج.م • متبقي ${pInfo.remaining} ج.م</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="card" style="${isOver ? 'border:2px solid var(--danger);' : ''}">
+            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+              <div>
+                <h3 class="text-base font-extrabold">${line.name}</h3>
+                <div class="text-xs text-muted">المستخدم: <strong>${line.usedGb}/${line.capacityGb} جيجا</strong> • (${line.filledCount}/${line.maxSlots})</div>
+              </div>
+
+              <div class="line-total-box">
+                <div style="font-size:0.68rem; color:var(--primary); font-weight:700;">إجمالي الخط</div>
+                <div style="font-size:0.96rem; color:var(--primary-dark); font-weight:900;">${line.lineSales.toLocaleString()} ج.م</div>
+              </div>
+
+              <div class="text-left">
+                <span class="badge ${isOver ? 'badge-danger' : 'badge-success'}">
+                  ${isOver ? `تجاوز ${Math.abs(line.remainingGb)} جيجا` : `متبقي ${line.remainingGb} جيجا`}
+                </span>
+              </div>
+            </div>
+            ${slotsHtml}
+          </div>
+        `;
+      }).join('');
+
+      const dealerHtml = (metrics.dealerCustomers || []).length === 0
+        ? `<p class="text-xs text-muted text-center py-2">لا يوجد عملاء محولون للتاجر حالياً.</p>`
+        : metrics.dealerCustomers.map(item => {
+            const c = item.customer;
+            const pInfo = getCustomerPaymentInfo(mRec, c);
+            const safePhone = (c.phone || '').replace(/'/g, "\\'");
+            const safeName = (c.name || '').replace(/'/g, "\\'");
+            const isPos = item.diff >= 0;
+
+            return `
+              <div style="padding:11px; border:1.5px solid ${isPos ? '#86efac' : '#fca5a5'}; border-radius:12px; margin-top:8px; background:#fff;">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="status-dot ${pInfo.status}"></span>
+                    <div class="full-client-name">${c.name}</div>
+                    <span class="badge badge-primary">${item.gb} جيجا</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="copyPhoneNumber('${safePhone}', '${safeName}')" class="btn btn-copy-pill">${ICON_COPY} نسخ</button>
+                    <button type="button" onclick="openWhatsAppForCustomer('${c.id}', false)" class="btn btn-wa">${ICON_WA}</button>
+                    ${!metrics.isArchived ? `<button type="button" onclick="removeFromDealer('${c.id}')" class="btn btn-outline btn-xs">إلغاء</button>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 flex-wrap" style="background:#f8fafc; padding:8px; border-radius:10px;">
+                  <span class="text-xs font-bold">العميل: <strong class="text-primary">${item.clientPrice}</strong></span>
+                  <div class="flex items-center gap-1">
+                    <label class="text-xs font-bold text-muted">التاجر:</label>
+                    <input type="number" class="input input-sm" style="width:78px; text-align:center;" value="${item.dealerPrice}"
+                           ${metrics.isArchived ? 'disabled' : ''} onchange="updateDealerPrice('${c.id}', this.value)" />
+                  </div>
+                  <span class="badge ${isPos ? 'badge-success' : 'badge-danger'}">
+                    ${isPos ? `مكسب +${item.diff}` : `خسارة ${item.diff}`} ج.م
+                  </span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="card flex items-center justify-between" style="padding:10px 14px;">
+          <div class="flex items-center gap-3 text-xs font-bold">
+            <span class="flex items-center gap-1"><span class="status-dot paid"></span> مسدد</span>
+            <span class="flex items-center gap-1"><span class="status-dot partial"></span> جزئي</span>
+            <span class="flex items-center gap-1"><span class="status-dot unpaid"></span> غير مسدد</span>
+          </div>
+          ${!metrics.isArchived ? `<button onclick="openLineModal()" class="btn btn-primary btn-xs">+ خط</button>` : ''}
+        </div>
+
+        ${linesCardsHtml}
+
+        <div class="card" style="border-right:4px solid var(--warning);">
+          <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+            <div>
+              <h3 class="text-base font-extrabold">العملاء خارج الخطوط (مع التاجر)</h3>
+              <p class="text-xs text-muted">حساب فرق السعر بين العميل والتاجر (+ مكسب / - خسارة)</p>
+            </div>
+            ${!metrics.isArchived ? `<button onclick="openDealerPickerModal()" class="btn btn-warning btn-xs">+ تحويل للتاجر</button>` : ''}
+          </div>
+          <div class="flex justify-between text-xs font-extrabold mt-2" style="background:var(--warning-bg); padding:8px 12px; border-radius:10px;">
+            <span>صافي فرق التاجر:</span>
+            <span class="${metrics.totalDealerDiff >= 0 ? 'text-success' : 'text-danger'}">
+              ${metrics.totalDealerDiff > 0 ? '+' : ''}${metrics.totalDealerDiff} ج.م
+            </span>
+          </div>
+          ${dealerHtml}
+        </div>
+      `;
+    }
+
+    function openSlotPicker(lineId, slotIndex) {
+      const metrics = getMonthMetrics(appState.activeMonthId);
+      const unassigned = (metrics.unassignedCustomers || []).map(e => e.customer);
+      if (unassigned.length === 0) {
+        showToast('لا يوجد عملاء متاحون للتسكين');
+        return;
+      }
+      const listHtml = unassigned.map(c => `
+        <div onclick="assignCustomerToSlot('${lineId}', ${slotIndex}, '${c.id}')"
+             style="padding:11px; border:1.5px solid var(--border); border-radius:12px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="full-client-name">${c.name}</div>
+            <div class="text-xs text-muted">${c.phone || ''}</div>
+          </div>
+          <div class="text-left">
+            <span class="badge badge-primary">${c.gb} جيجا</span>
+            <div class="text-xs font-bold mt-1">${getPackagePrice(c.gb)} ج.م</div>
+          </div>
+        </div>
+      `).join('');
+
+      openModal(`
+        <h3 class="text-base font-extrabold mb-2">اختر عميلاً لتسكينه</h3>
+        ${listHtml}
+        <button onclick="closeModal()" class="btn btn-outline w-full mt-2">إغلاق</button>
+      `);
+    }
+
+    function assignCustomerToSlot(lineId, slotIndex, customerId) {
+      const mRec = appState.months[appState.activeMonthId];
+      ensureMonthSlots(mRec);
+      mRec.distributions[lineId][slotIndex] = customerId;
+      if (mRec.merchantAssigned) delete mRec.merchantAssigned[customerId];
+      saveState();
+      closeModal();
+      renderAll();
+      showToast('تم تسكين العميل في الخط');
+    }
+
+    function removeFromSlot(lineId, slotIndex) {
+      const mRec = appState.months[appState.activeMonthId];
+      mRec.distributions[lineId][slotIndex] = null;
+      saveState();
+      renderAll();
+      showToast('تمت إزالة العميل');
+    }
+
+    function openQuickPackageModal(customerId) {
+      const cust = appState.customers.find(c => c.id === customerId);
+      if (!cust) return;
+      const pkgButtons = [...appState.packages].sort((a, b) => a.gb - b.gb).map(p => `
+        <button type="button" onclick="applyQuickPackageChange('${cust.id}', ${p.gb})"
+                class="btn ${Number(cust.gb) === Number(p.gb) ? 'btn-primary' : 'btn-outline'} w-full mb-2 justify-between">
+          <span>باقة ${p.gb} جيجا</span>
+          <span>${p.price} ج.م</span>
+        </button>
+      `).join('');
+
+      openModal(`
+        <h3 class="text-base font-extrabold mb-2">تعديل باقة: ${cust.name}</h3>
+        ${pkgButtons}
+        <button onclick="closeModal()" class="btn btn-soft w-full">إغلاق</button>
+      `);
+    }
+
+    function applyQuickPackageChange(customerId, newGb) {
+      const cust = appState.customers.find(c => c.id === customerId);
+      if (cust) {
+        cust.gb = Number(newGb);
+        saveState();
+        closeModal();
+        renderAll();
+        showToast(`تم تعديل باقة ${cust.name} إلى ${newGb} جيجا`);
+      }
+    }
+
+    function openDealerPickerModal() {
+      const metrics = getMonthMetrics(appState.activeMonthId);
+      const candidates = metrics.waitingCustomers || [];
+      if (candidates.length === 0) {
+        showToast('لا يوجد عملاء متاحون للتحويل للتاجر');
+        return;
+      }
+      const listHtml = candidates.map(item => `
+        <div onclick="assignCustomerToDealer('${item.customer.id}')"
+             style="padding:11px; border:1.5px solid var(--border); border-radius:12px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="full-client-name">${item.customer.name}</div>
+            <div class="text-xs text-muted">${item.customer.phone || ''}</div>
+          </div>
+          <div class="text-left">
+            <span class="badge badge-primary">${item.gb} جيجا</span>
+            <div class="text-xs font-bold mt-1">${item.clientPrice} ج.م</div>
+          </div>
+        </div>
+      `).join('');
+
+      openModal(`
+        <h3 class="text-base font-extrabold mb-2">تحويل عميل للتاجر</h3>
+        ${listHtml}
+        <button onclick="closeModal()" class="btn btn-outline w-full mt-2">إغلاق</button>
+      `);
+    }
+
+    function assignCustomerToDealer(customerId) {
+      const mRec = appState.months[appState.activeMonthId];
+      const cust = appState.customers.find(c => c.id === customerId);
+      if (!cust) return;
+      mRec.merchantAssigned[customerId] = true;
+      const clientPrice = getPackagePrice(cust.gb);
+      mRec.merchantPaid[customerId] = clientPrice >= 200 ? clientPrice - 20 : clientPrice;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`تم تحويل ${cust.name} للتاجر`);
+    }
+
+    function updateDealerPrice(customerId, val) {
+      const mRec = appState.months[appState.activeMonthId];
+      mRec.merchantAssigned[customerId] = true;
+      mRec.merchantPaid[customerId] = Number(val) || 0;
+      saveState();
+      renderAll();
+    }
+
+    function removeFromDealer(customerId) {
+      const mRec = appState.months[appState.activeMonthId];
+      delete mRec.merchantAssigned[customerId];
+      delete mRec.merchantPaid[customerId];
+      saveState();
+      renderAll();
+    }
+
+    /* ==========================================================================
+       7. TAB 3: SMART OPTIMIZER (اقتراح الذكاء لأعلى عائد مالي)
+       ========================================================================== */
+    function findHighestRevenueCombo(pool, capacityGb, maxSlots) {
+      const items = pool
+        .map(c => ({ customer: c, gb: Number(c.gb), price: getPackagePrice(c.gb) }))
+        .filter(item => item.gb > 0 && item.gb <= capacityGb)
+        .sort((a, b) => (b.price / b.gb) - (a.price / a.gb) || b.price - a.price);
+
+      let bestRevenue = 0;
+      let bestGb = 0;
+      let bestCombo = [];
+
+      function backtrack(startIdx, currentCombo, currentGb, currentRev) {
+        if (currentRev > bestRevenue || (currentRev === bestRevenue && currentGb > bestGb)) {
+          bestRevenue = currentRev;
+          bestGb = currentGb;
+          bestCombo = [...currentCombo];
+        }
+        if (currentCombo.length === maxSlots || startIdx >= items.length) return;
+
+        for (let i = startIdx; i < items.length; i++) {
+          const item = items[i];
+          if (currentGb + item.gb <= capacityGb) {
+            currentCombo.push(item);
+            backtrack(i + 1, currentCombo, currentGb + item.gb, currentRev + item.price);
+            currentCombo.pop();
+          }
+        }
+      }
+
+      backtrack(0, [], 0, 0);
+      return { combo: bestCombo, totalGb: bestGb, totalRevenue: bestRevenue };
+    }
+
+    function computeSmartSuggestions(metrics) {
+      const mRec = appState.months[appState.activeMonthId];
+      let availablePool = smartScope === 'unassigned'
+        ? (metrics.unassignedCustomers || []).map(e => e.customer)
+        : [...(metrics.activeCustomers || [])];
+
+      return appState.lines.map(line => {
+        const currentSlots = mRec.distributions[line.id] || Array(line.maxSlots).fill(null);
+        let lockedCustomers = [];
+        let emptySlotCount = line.maxSlots;
+        let lockedGb = 0;
+        let lockedRev = 0;
+
+        if (smartScope === 'unassigned') {
+          currentSlots.forEach(cid => {
+            if (cid) {
+              const found = (metrics.activeCustomers || []).find(c => c.id === cid);
+              if (found) {
+                lockedCustomers.push({ customer: found, gb: Number(found.gb), price: getPackagePrice(found.gb) });
+                lockedGb += Number(found.gb);
+                lockedRev += getPackagePrice(found.gb);
+              }
+            }
+          });
+          emptySlotCount = Math.max(0, line.maxSlots - lockedCustomers.length);
+        }
+
+        const remainingCap = Math.max(0, Number(line.capacityGb) - lockedGb);
+        const result = (emptySlotCount > 0 && remainingCap > 0)
+          ? findHighestRevenueCombo(availablePool, remainingCap, emptySlotCount)
+          : { combo: [], totalGb: 0, totalRevenue: 0 };
+
+        const chosenIds = new Set(result.combo.map(x => x.customer.id));
+        availablePool = availablePool.filter(c => !chosenIds.has(c.id));
+
+        return {
+          line,
+          lockedCount: lockedCustomers.length,
+          newSuggestions: result.combo,
+          combinedList: [...lockedCustomers, ...result.combo],
+          finalGb: lockedGb + result.totalGb,
+          finalRev: lockedRev + result.totalRevenue
+        };
+      });
+    }
+
+    function renderSmartOptimizer(metrics) {
+      const suggestions = computeSmartSuggestions(metrics);
+
+      const cardsHtml = suggestions.map(s => {
+        const listHtml = s.combinedList.length === 0
+          ? `<div class="text-xs text-muted text-center py-2">لا يوجد عملاء متاحون يناسبون السعة المتبقية.</div>`
+          : s.combinedList.map((item, idx) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid var(--border); font-size:0.84rem;">
+                <div class="flex items-center gap-2">
+                  <span class="badge ${idx < s.lockedCount ? 'badge-primary' : 'badge-success'}">#${idx + 1}</span>
+                  <span class="font-bold">${item.customer.name}</span>
+                </div>
+                <div><strong>${item.gb} جيجا</strong> • <strong class="text-primary">${item.price} ج.م</strong></div>
+              </div>
+            `).join('');
+
+        return `
+          <div class="card" style="border-top:4px solid var(--primary);">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h3 class="text-base font-extrabold">${s.line.name} (${s.line.capacityGb} جيجا)</h3>
+                <div class="text-xs text-muted">المقترح: ${s.finalGb}/${s.line.capacityGb} جيجا • (${s.combinedList.length}/${s.line.maxSlots} مشترك)</div>
+              </div>
+              <div class="line-total-box">
+                <div style="font-size:0.68rem; color:var(--primary); font-weight:700;">أعلى عائد</div>
+                <div style="font-size:0.96rem; color:var(--primary-dark); font-weight:900;">${s.finalRev.toLocaleString()} ج.م</div>
+              </div>
+            </div>
+            <div class="mb-3">${listHtml}</div>
+            ${!metrics.isArchived && s.newSuggestions.length > 0 ? `
+              <button onclick="applySmartSuggestionToLine('${s.line.id}')" class="btn btn-primary w-full btn-sm">
+                ✔ تطبيق المقترح على ${s.line.name}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="card" style="background:linear-gradient(135deg, #f3ebf9 0%, #fff 100%);">
+          <h2 class="text-base font-extrabold text-primary mb-1">⭐ التوزيع الذكي لأعلى عائد مالي</h2>
+          <p class="text-xs text-muted mb-3">يختار أقوى توليفة (بحد أقصى 6 مشتركين وفي حدود جيجات الخط) تحقق أعلى ربح ممكن.</p>
+          <div class="flex gap-2">
+            <button onclick="smartScope='unassigned'; renderContent();" class="filter-chip w-full ${smartScope === 'unassigned' ? 'active' : ''}">إكمال الخانات الفارغة</button>
+            <button onclick="smartScope='all'; renderContent();" class="filter-chip w-full ${smartScope === 'all' ? 'active' : ''}">إعادة توزيع الكل</button>
+          </div>
+        </div>
+        ${cardsHtml}
+      `;
+    }
+
+    function applySmartSuggestionToLine(lineId) {
+      const mRec = appState.months[appState.activeMonthId];
+      if (mRec.isArchived) return;
+      const metrics = getMonthMetrics(appState.activeMonthId);
+      const target = computeSmartSuggestions(metrics).find(s => s.line.id === lineId);
+      if (!target) return;
+
+      const newSlots = Array(target.line.maxSlots).fill(null);
+      target.combinedList.forEach((item, idx) => {
+        if (idx < newSlots.length) {
+          newSlots[idx] = item.customer.id;
+          delete mRec.merchantAssigned[item.customer.id];
+        }
+      });
+      mRec.distributions[lineId] = newSlots;
+      saveState();
+      switchTab('distribution');
+      showToast(`تم تطبيق المقترح الذكي على ${target.line.name}`);
+    }
+
+    /* ==========================================================================
+       8. TAB 4: PAYMENTS & DEBT LOG (الدفع وسجل الديون)
+       ========================================================================== */
+    function renderPayments(metrics) {
+      const mRec = appState.months[appState.activeMonthId];
+      const activeList = metrics.activeCustomers || appState.customers.filter(c => c.active);
+
+      const filtered = activeList.filter(c => {
+        const matchesSearch = c.name.toLowerCase().includes(paymentSearch.toLowerCase()) ||
+          (c.phone && c.phone.includes(paymentSearch));
+        if (!matchesSearch) return false;
+        const pInfo = getCustomerPaymentInfo(mRec, c);
+        if (paymentFilter === 'unpaid') return pInfo.status !== 'paid';
+        if (paymentFilter === 'paid') return pInfo.status === 'paid';
+        return true;
+      });
+
+      const listHtml = filtered.length === 0
+        ? `<div class="card text-center text-xs text-muted">لا يوجد عملاء مطابقون.</div>`
+        : filtered.map(c => {
+            const pInfo = getCustomerPaymentInfo(mRec, c);
+            const safePhone = (c.phone || '').replace(/'/g, "\\'");
+            const safeName = (c.name || '').replace(/'/g, "\\'");
+
+            let statusBadge = `<span class="badge badge-danger">✖ غير مسدد (${pInfo.due} ج.م)</span>`;
+            if (pInfo.status === 'paid') statusBadge = `<span class="badge badge-success">✔ مدفوع بالكامل</span>`;
+            else if (pInfo.status === 'partial') statusBadge = `<span class="badge badge-warning">مدفوع ${pInfo.paid} • متبقي ${pInfo.remaining} ج.م</span>`;
+
+            return `
+              <div class="card" style="padding:12px;">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="status-dot ${pInfo.status}"></span>
+                    <div>
+                      <div class="full-client-name">${c.name}</div>
+                      <div class="text-xs text-muted">${c.gb} جيجا • المطلوب: <strong>${pInfo.due} ج.م</strong></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1" style="flex-shrink:0;">
+                    <button type="button" onclick="copyPhoneNumber('${safePhone}', '${safeName}')" class="btn btn-copy-pill">${ICON_COPY} نسخ</button>
+                    <button type="button" onclick="openInvoiceModal('${c.id}')" class="btn btn-outline btn-xs">🧾 فاتورة</button>
+                    ${customerWhatsAppSelector(c)}
+                  <button type="button" onclick="openWhatsAppForCustomer('${c.id}', true)" class="btn btn-wa">${ICON_WA} واتساب</button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mt-2" style="border-top:1px dashed var(--border); padding-top:8px;">
+                  <div>${statusBadge}</div>
+                  ${!metrics.isArchived ? `
+                    <div class="flex items-center gap-1">
+                      <button onclick="openPartialPaymentModal('${c.id}')" class="btn btn-outline btn-xs">مبلغ جزئي</button>
+                      <button onclick="toggleFullPayment('${c.id}')" class="btn ${pInfo.status === 'paid' ? 'btn-soft' : 'btn-success'} btn-xs">
+                        ${pInfo.status === 'paid' ? 'تراجع' : 'مدفوع بالكامل'}
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `
+        <div class="card">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base font-extrabold">سجل الدفع والمديونيات</h2>
+            <span class="badge badge-success">المحصّل: ${metrics.totalCollectedAmount || 0} ج.م</span>
+          </div>
+          <input type="text" class="input input-sm mb-2" placeholder="بحث سريع بالاسم أو الرقم..."
+                 value="${paymentSearch}" oninput="paymentSearch = this.value; renderContent();" />
+          <div class="flex gap-2">
+            <button onclick="paymentFilter='all'; renderContent();" class="filter-chip w-full ${paymentFilter === 'all' ? 'active' : ''}">الكل (${activeList.length})</button>
+            <button onclick="paymentFilter='unpaid'; renderContent();" class="filter-chip w-full ${paymentFilter === 'unpaid' ? 'active' : ''}">عرض غير المسددين فقط</button>
+            <button onclick="paymentFilter='paid'; renderContent();" class="filter-chip w-full ${paymentFilter === 'paid' ? 'active' : ''}">المسددين</button>
+          </div>
+        </div>
+        ${listHtml}
+      `;
+    }
+
+    function toggleFullPayment(customerId) {
+      const mRec = appState.months[appState.activeMonthId];
+      const cust = appState.customers.find(c => c.id === customerId);
+      if (!cust) return;
+      const pInfo = getCustomerPaymentInfo(mRec, cust);
+      mRec.paidAmounts[customerId] = pInfo.status === 'paid' ? 0 : pInfo.due;
+      saveState();
+      renderAll();
+    }
+
+    function openPartialPaymentModal(customerId) {
+      const mRec = appState.months[appState.activeMonthId];
+      const cust = appState.customers.find(c => c.id === customerId);
+      if (!cust) return;
+      const pInfo = getCustomerPaymentInfo(mRec, cust);
+
+      openModal(`
+        <h3 class="text-base font-extrabold mb-1">تسجيل دفعة جزئية: ${cust.name}</h3>
+        <p class="text-xs text-muted mb-3">قيمة الباقة الكاملة: <strong>${pInfo.due} ج.م</strong></p>
+        <div class="form-group">
+          <label class="form-label">المبلغ المدفوع فعلياً (ج.م)</label>
+          <input type="number" id="partial-paid-input" class="input" value="${pInfo.paid}" min="0" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="savePartialPayment('${cust.id}')" class="btn btn-primary w-full">حفظ المبلغ</button>
+          <button onclick="closeModal()" class="btn btn-outline">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function savePartialPayment(customerId) {
+      const val = Math.max(0, Number(document.getElementById('partial-paid-input').value) || 0);
+      const mRec = appState.months[appState.activeMonthId];
+      mRec.paidAmounts[customerId] = val;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast('تم تحديث سجل الدفع');
+    }
+
+    /* ==========================================================================
+       9. TAB 5: CLIENTS & STATS (الإحصائيات والأرباح المؤرشفة + العملاء + النسخ الاحتياطي)
+       ========================================================================== */
+    function renderClientsAndStats(metrics) {
+      const switcherHtml = `
+        <div class="card" style="padding:10px;">
+          <div class="flex gap-2">
+            <button onclick="manageSubView='stats'; renderContent();" class="btn ${manageSubView === 'stats' ? 'btn-primary' : 'btn-soft'} w-full btn-sm">
+              📊 الإحصائيات والأرباح
+            </button>
+            <button onclick="manageSubView='customers'; renderContent();" class="btn ${manageSubView === 'customers' ? 'btn-primary' : 'btn-soft'} w-full btn-sm">
+              👥 العملاء والخطوط (${appState.customers.length})
+            </button>
+          </div>
+        </div>
+      `;
+
+      return switcherHtml + (manageSubView === 'stats' ? renderStatsSection(metrics) : renderCustomersSection());
+    }
+
+    function renderStatsSection(metrics) {
+      const sortedIds = getSortedMonthIds();
+      const allMetrics = sortedIds.map(id => getMonthMetrics(id));
+      const archivedMetrics = allMetrics.filter(m => m.isArchived);
+
+      const totalArchivedProfit = archivedMetrics.reduce((acc, m) => acc + (Number(m.netProfit) || 0), 0);
+      const maxAbsProfit = Math.max(1, ...allMetrics.map(m => Math.abs(Number(m.netProfit) || 0)));
+
+      const monthsListHtml = allMetrics.map(m => {
+        const isLocked = Boolean(m.isArchived);
+        const profit = Number(m.netProfit) || 0;
+        const dealerDiff = Number(m.totalDealerDiff) || 0;
+        const sales = Number(m.totalLinesSales) || 0;
+        const cost = Number(m.totalLinesCost) || 0;
+        const widthPct = Math.min(100, Math.round((Math.abs(profit) / maxAbsProfit) * 100));
+
+        const badgeHtml = isLocked
+          ? `<span class="badge ${profit >= 0 ? 'badge-success' : 'badge-danger'}">${profit >= 0 ? '+' : ''}${profit.toLocaleString()} ج.م 🔒</span>`
+          : `<span class="badge badge-neutral">مفتوح / غير مقفول</span>`;
+
+        const barClass = !isLocked ? 'chart-bar-open' : (profit >= 0 ? 'chart-bar-profit' : 'chart-bar-loss');
+
+        return `
+          <div class="chart-row" onclick="selectMonth('${m.monthId}')" style="cursor:pointer;">
+            <div class="flex justify-between items-center text-xs font-bold gap-2">
+              <span>${formatMonthLabel(m.monthId)}</span>
+              ${badgeHtml}
+            </div>
+            <div class="chart-bar-bg">
+              <div class="${barClass}" style="width:${isLocked ? Math.max(8, widthPct) : 25}%;"></div>
+            </div>
+            <div class="flex justify-between text-xs text-muted mt-1">
+              <span>الخطوط: ${sales}</span>
+              <span>التاجر: ${dealerDiff >= 0 ? '+' : ''}${dealerDiff}</span>
+              <span>التكلفة: ${cost}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="card" style="border-right:4px solid var(--success); background:linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-xs font-bold text-muted">إجمالي الأرباح المؤرشفة (الشهور المقفولة 🔒 فقط)</div>
+              <div class="text-xl font-extrabold text-success mt-1">
+                ${totalArchivedProfit >= 0 ? '+' : ''}${totalArchivedProfit.toLocaleString()} <span class="text-xs">ج.م</span>
+              </div>
+            </div>
+            <span class="badge badge-success">${archivedMetrics.length} شهر مقفول</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-base font-extrabold mb-2">سجل أرباح الشهور</h3>
+          ${monthsListHtml}
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-base font-extrabold">ملخص ${formatMonthLabel(appState.activeMonthId)}</h3>
+            <span class="badge ${metrics.isArchived ? 'badge-warning' : 'badge-neutral'}">
+              ${metrics.isArchived ? '🔒 مقفول ومؤرشف' : 'مفتوح'}
+            </span>
+          </div>
+
+          <div style="background:#f8fafc; padding:12px; border-radius:12px; font-size:0.85rem; margin-bottom:12px;">
+            <div class="flex justify-between mb-1"><span>إجمالي مبيعات الخطوط:</span><strong>${metrics.totalLinesSales} ج.م</strong></div>
+            <div class="flex justify-between mb-1">
+              <span>صافي فرق التاجر:</span>
+              <strong class="${metrics.totalDealerDiff >= 0 ? 'text-success' : 'text-danger'}">
+                ${metrics.totalDealerDiff >= 0 ? '+' : ''}${metrics.totalDealerDiff} ج.م
+              </strong>
+            </div>
+            <div class="flex justify-between mb-2"><span>إجمالي تكلفة الخطوط:</span><strong class="text-danger">- ${metrics.totalLinesCost} ج.م</strong></div>
+            <div class="flex justify-between" style="border-top:1px dashed var(--border); padding-top:8px; font-size:0.98rem;">
+              <span class="font-extrabold">صافي ربح الشهر:</span>
+              <strong class="${metrics.netProfit >= 0 ? 'text-success' : 'text-danger'}">${metrics.netProfit} ج.م</strong>
+            </div>
+          </div>
+
+          ${!metrics.isArchived ? `
+            <button onclick="archiveCurrentMonth()" class="btn btn-primary w-full">
+              🔒 إقفال وأرشفة الشهر
+            </button>
+          ` : `
+            <button onclick="unarchiveCurrentMonth()" class="btn btn-warning w-full">
+              🔓 فك القفل وإعادة فتح الشهر
+            </button>
+          `}
+        </div>
+
+        <div class="card">
+          <h3 class="text-base font-extrabold mb-2">💾 النسخ الاحتياطي السريع عبر واتساب</h3>
+          <button onclick="sendWhatsAppBackup()" class="btn btn-success w-full btn-sm mb-2">
+            📤 إرسال نسخة احتياطية لنفسي عبر واتساب
+          </button>
+          <button onclick="openPasteBackupModal()" class="btn btn-outline w-full btn-sm">
+            📋 استعادة البيانات من كود واتساب
+          </button>
+        </div>
+
+        <div class="card" style="border-right:4px solid var(--primary);">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-base font-extrabold">🔐 الأمان وكلمة المرور والبصمة</h3>
+            <span class="badge ${appState.auth.biometricEnabled ? 'badge-success' : 'badge-neutral'}">
+              ${appState.auth.biometricEnabled ? '👆 البصمة مفعلة' : 'البصمة غير مفعلة'}
+            </span>
+          </div>
+
+          <div class="flex gap-2 mb-2">
+            <button onclick="openChangeCredentialsModal()" class="btn btn-soft w-full btn-sm">
+              🔑 تغيير اليوزرنيم والباسورد
+            </button>
+            <button onclick="registerFingerprintForDevice()" class="btn btn-primary w-full btn-sm">
+              👆 تفعيل البصمة لهذا الجهاز
+            </button>
+          </div>
+          <p class="text-xs text-muted">
+            ملاحظة: البصمة تعمل مباشرة عند فتح التطبيق عبر متصفح الهاتف (Chrome/Safari) أو بعد تحويله لتطبيق.
+          </p>
+        </div>
+
+        <div class="card" style="border:1.5px solid #d8c3ed; background:linear-gradient(135deg,#fbf8ff,#fff);">
+          <h3 class="text-base font-extrabold mb-2">📦 إرسال نسخة فاضية خالص</h3>
+          <p class="text-xs text-muted mb-3">ينشئ ملف تطبيق جديد يبدأ من الصفر، بدون أسماء عملاء أو توزيعات أو سجلات دفع قديمة. يحتفظ بشكل التطبيق والباقات والخطوط الافتراضية.</p>
+          <button onclick="shareBlankAppCopy()" class="btn btn-primary w-full">
+            📤 إرسال نسخة فاضية لشخص آخر
+          </button>
+          <p class="text-xs text-muted mt-2">النسخة الجديدة منفصلة عن بيانات هذا الجهاز، ولن يتم حذف أو تغيير بياناتك الحالية.</p>
+        </div>
+      `;
+    }
+
+    function openChangeCredentialsModal() {
+      openModal(`
+        <h3 class="text-base font-extrabold mb-3">تغيير بيانات تسجيل الدخول</h3>
+        <div class="form-group">
+          <label class="form-label">اسم المستخدم الجديد</label>
+          <input type="text" id="edit-auth-user" class="input" value="${appState.auth.username}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور الجديدة</label>
+          <input type="text" id="edit-auth-pass" class="input" value="${appState.auth.password}" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="saveNewCredentials()" class="btn btn-primary w-full">حفظ البيانات</button>
+          <button onclick="closeModal()" class="btn btn-outline">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function saveNewCredentials() {
+      const newUser = document.getElementById('edit-auth-user').value.trim();
+      const newPass = document.getElementById('edit-auth-pass').value.trim();
+      if (!newUser || !newPass) {
+        showToast('أدخل اسم المستخدم وكلمة المرور');
+        return;
+      }
+      appState.auth.username = newUser;
+      appState.auth.password = newPass;
+      saveState();
+      closeModal();
+      showToast('تم تحديث اسم المستخدم وكلمة المرور بنجاح');
+    }
+
+    function archiveCurrentMonth() {
+      const metrics = getMonthMetrics(appState.activeMonthId);
+      const mRec = appState.months[appState.activeMonthId];
+      mRec.isArchived = true;
+      mRec.archivedAt = new Date().toISOString();
+      mRec.snapshot = JSON.parse(JSON.stringify(metrics));
+      saveState();
+      renderAll();
+      showToast('تم إقفال وأرشفة الشهر وإضافته للأرباح 🔒');
+    }
+
+    function unarchiveCurrentMonth() {
+      const mRec = appState.months[appState.activeMonthId];
+      mRec.isArchived = false;
+      mRec.snapshot = null;
+      saveState();
+      renderAll();
+      showToast('تم فك القفل عن الشهر');
+    }
+
+    function renderCustomersSection() {
+      const filtered = appState.customers.filter(c =>
+        c.name.toLowerCase().includes(customerSearch.toLowerCase()) ||
+        (c.phone && c.phone.includes(customerSearch))
+      );
+
+      const customersHtml = filtered.map(c => {
+        const safePhone = (c.phone || '').replace(/'/g, "\\'");
+        const safeName = (c.name || '').replace(/'/g, "\\'");
+        return `
+          <div style="padding:11px; border:1px solid var(--border); border-radius:12px; margin-top:8px;">
+            <div class="flex items-center justify-between gap-2">
+              <span class="full-client-name">${c.name}</span>
+              <span class="badge ${c.active ? 'badge-success' : 'badge-danger'}">${c.active ? 'نشط' : 'موقوف'}</span>
+            </div>
+            <div class="text-xs text-muted mt-1">
+              باقة: <strong>${c.gb} جيجا</strong> (${getPackagePrice(c.gb)} ج.م) ${c.phone ? `• ${c.phone}` : ''}
+            </div>
+            ${c.notes ? `<div class="text-xs text-primary mt-1">ملاحظة: ${c.notes}</div>` : ''}
+            <div class="flex gap-1 flex-wrap mt-2" style="padding-top:6px; border-top:1px dashed var(--border);">
+              <button type="button" onclick="copyPhoneNumber('${safePhone}', '${safeName}')" class="btn btn-copy-pill">${ICON_COPY} نسخ</button>
+              <button type="button" onclick="openInvoiceModal('${c.id}')" class="btn btn-outline btn-xs">🧾 فاتورة</button>
+              ${customerWhatsAppSelector(c)}
+                  <button type="button" onclick="openWhatsAppForCustomer('${c.id}', false)" class="btn btn-wa">${ICON_WA} واتساب</button>
+              <button onclick="openCustomerModal('${c.id}')" class="btn btn-outline btn-xs">تعديل</button>
+              <button onclick="deleteCustomer('${c.id}')" class="btn btn-danger btn-xs">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const linesListHtml = appState.lines.map(line => `
+        <div style="padding:10px; border:1px solid var(--border); border-radius:12px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="font-extrabold text-sm">${line.name}</div>
+            <div class="text-xs text-muted">السعة: <strong>${line.capacityGb} جيجا</strong> • التكلفة: <strong>${line.monthlyCost} ج.م</strong></div>
+          </div>
+          <div class="flex gap-1">
+            <button onclick="openLineModal('${line.id}')" class="btn btn-outline btn-xs">تعديل</button>
+            ${appState.lines.length > 1 ? `<button onclick="deleteLine('${line.id}')" class="btn btn-danger btn-xs">حذف</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const packagesListHtml = [...appState.packages].sort((a, b) => a.gb - b.gb).map(p => `
+        <div style="padding:9px 10px; border:1px solid var(--border); border-radius:10px; margin-top:7px; display:flex; justify-content:space-between; align-items:center;">
+          <strong class="text-sm">${p.gb} جيجا</strong>
+          <span class="badge badge-primary">${p.price} ج.م</span>
+        </div>
+      `).join('');
+
+      return `
+        <div class="card">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-base font-extrabold">إدارة الباقات (${appState.packages.length})</h3>
+            <button onclick="openAddPackageModal()" class="btn btn-primary btn-xs">+ إضافة باقة</button>
+          </div>
+          <p class="text-xs text-muted mb-2">أضف سعة الباقة وسعرها، وستظهر تلقائياً عند إضافة عميل أو تعديل باقته.</p>
+          ${packagesListHtml}
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-base font-extrabold">العملاء (${appState.customers.length})</h3>
+            <button onclick="openCustomerModal()" class="btn btn-primary btn-xs">+ عميل جديد</button>
+          </div>
+          <input type="text" class="input input-sm mb-2" placeholder="بحث بالاسم أو الرقم..."
+                 value="${customerSearch}" oninput="customerSearch = this.value; renderContent();" />
+          ${customersHtml}
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-base font-extrabold">إدارة الخطوط (${appState.lines.length})</h3>
+            <button onclick="openLineModal()" class="btn btn-primary btn-xs">+ إضافة خط</button>
+          </div>
+          ${linesListHtml}
+        </div>
+      `;
+    }
+
+    function openAddPackageModal() {
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">إضافة باقة جديدة</h3>
+        <div class="form-group">
+          <label class="form-label">سعة الباقة (جيجا)</label>
+          <input type="number" id="new-package-gb" class="input" min="1" step="1" placeholder="مثال: 100" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">سعر الباقة (جنيه)</label>
+          <input type="number" id="new-package-price" class="input" min="0" step="1" placeholder="مثال: 950" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="saveNewPackage()" class="btn btn-primary w-full">حفظ الباقة</button>
+          <button onclick="closeModal()" class="btn btn-outline">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function saveNewPackage() {
+      const gb = Number(document.getElementById('new-package-gb').value);
+      const price = Number(document.getElementById('new-package-price').value);
+
+      if (!Number.isFinite(gb) || gb <= 0 || !Number.isInteger(gb)) {
+        showToast('أدخل سعة صحيحة بالجيجا');
+        return;
+      }
+      if (!Number.isFinite(price) || price < 0) {
+        showToast('أدخل سعر الباقة بشكل صحيح');
+        return;
+      }
+      if (appState.packages.some(p => Number(p.gb) === gb)) {
+        showToast('هذه الباقة موجودة بالفعل؛ يمكنك استخدام تعديل الباقة الحالي للعميل');
+        return;
+      }
+
+      appState.packages.push({ gb, price });
+      appState.packages.sort((a, b) => a.gb - b.gb);
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`تمت إضافة باقة ${gb} جيجا بسعر ${price} جنيه`);
+    }
+
+    function openCustomerModal(customerId = null) {
+      const existing = customerId ? appState.customers.find(c => c.id === customerId) : null;
+      const pkgOptions = [...appState.packages].sort((a, b) => a.gb - b.gb).map(p =>
+        `<option value="${p.gb}" ${existing && Number(existing.gb) === Number(p.gb) ? 'selected' : ''}>${p.gb} جيجا (${p.price} ج.م)</option>`
+      ).join('');
+
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">${existing ? 'تعديل بيانات عميل' : 'إضافة عميل جديد'}</h3>
+        <div class="form-group">
+          <label class="form-label">اسم العميل *</label>
+          <input type="text" id="cust-name" class="input" value="${existing ? existing.name : ''}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">الرقم الأساسي</label>
+          <input type="tel" id="cust-phone" class="input" value="${existing ? existing.phone : ''}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">تطبيق واتساب للعميل</label>
+          <select id="cust-whatsapp-type" class="input">
+            <option value="normal" ${!existing || existing.whatsappType !== 'business' ? 'selected' : ''}>واتساب العادي</option>
+            <option value="business" ${existing && existing.whatsappType === 'business' ? 'selected' : ''}>WhatsApp Business</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الباقة</label>
+          <select id="cust-gb" class="input">${pkgOptions}</select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الحالة</label>
+          <select id="cust-active" class="input">
+            <option value="true" ${!existing || existing.active ? 'selected' : ''}>نشط</option>
+            <option value="false" ${existing && !existing.active ? 'selected' : ''}>موقوف</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">رقم بديل للواتساب / ملاحظات</label>
+          <input type="text" id="cust-notes" class="input" value="${existing ? existing.notes : ''}" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="saveCustomer('${customerId || ''}')" class="btn btn-primary w-full">حفظ</button>
+          <button onclick="closeModal()" class="btn btn-outline">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function saveCustomer(customerId) {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const gb = Number(document.getElementById('cust-gb').value);
+      const active = document.getElementById('cust-active').value === 'true';
+      const notes = document.getElementById('cust-notes').value.trim();
+      const whatsappType = document.getElementById('cust-whatsapp-type').value;
+      if (!name) return showToast('أدخل اسم العميل');
+
+      if (customerId) {
+        const idx = appState.customers.findIndex(c => c.id === customerId);
+        if (idx !== -1) appState.customers[idx] = { ...appState.customers[idx], name, phone, gb, active, notes, whatsappType };
+      } else {
+        appState.customers.push({ id: 'cust_' + Date.now(), name, phone, gb, active, notes, whatsappType });
+      }
+      saveState();
+      closeModal();
+      renderAll();
+      showToast('تم حفظ بيانات العميل');
+    }
+
+    function deleteCustomer(customerId) {
+      appState.customers = appState.customers.filter(c => c.id !== customerId);
+      Object.values(appState.months).forEach(m => {
+        if (!m.isArchived) {
+          Object.keys(m.distributions).forEach(lId => {
+            m.distributions[lId] = m.distributions[lId].map(id => id === customerId ? null : id);
+          });
+          delete m.merchantAssigned[customerId];
+        }
+      });
+      saveState();
+      renderAll();
+      showToast('تم حذف العميل');
+    }
+
+    function openLineModal(lineId = null) {
+      const existing = lineId ? appState.lines.find(l => l.id === lineId) : null;
+      openModal(`
+        <h3 class="text-lg font-extrabold mb-3">${existing ? `تعديل ${existing.name}` : 'إضافة خط جديد'}</h3>
+        <div class="form-group">
+          <label class="form-label">اسم الخط</label>
+          <input type="text" id="line-name" class="input" value="${existing ? existing.name : `خط ${appState.lines.length + 1}`}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">سعة الخط (جيجا)</label>
+          <input type="number" id="line-cap" class="input" value="${existing ? existing.capacityGb : 130}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">التكلفة الشهرية (ج.م)</label>
+          <input type="number" id="line-cost" class="input" value="${existing ? existing.monthlyCost : 1695}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">الحد الأقصى للمشتركين</label>
+          <input type="number" id="line-slots" class="input" value="${existing ? existing.maxSlots : 6}" min="1" max="15" />
+        </div>
+        <div class="flex gap-2">
+          <button onclick="saveLine('${lineId || ''}')" class="btn btn-primary w-full">حفظ</button>
+          <button onclick="closeModal()" class="btn btn-outline">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function saveLine(lineId) {
+      const name = document.getElementById('line-name').value.trim();
+      const capacityGb = Number(document.getElementById('line-cap').value) || 0;
+      const monthlyCost = Number(document.getElementById('line-cost').value) || 0;
+      const maxSlots = Math.max(1, Number(document.getElementById('line-slots').value) || 6);
+      if (!name) return showToast('أدخل اسم الخط');
+
+      if (lineId) {
+        const idx = appState.lines.findIndex(l => l.id === lineId);
+        if (idx !== -1) appState.lines[idx] = { ...appState.lines[idx], name, capacityGb, monthlyCost, maxSlots };
+      } else {
+        appState.lines.push({ id: 'line_' + Date.now(), name, capacityGb, monthlyCost, maxSlots });
+      }
+      saveState();
+      closeModal();
+      renderAll();
+      showToast('تم حفظ الخط');
+    }
+
+    function deleteLine(lineId) {
+      if (appState.lines.length <= 1) return;
+      appState.lines = appState.lines.filter(l => l.id !== lineId);
+      saveState();
+      renderAll();
+      showToast('تم حذف الخط');
+    }
+
+    /* ==========================================================================
+       EMPTY APP COPY: create a clean standalone HTML file for another user
+       ========================================================================== */
+    async function shareBlankAppCopy() {
+      try {
+        let blankHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const uniqueStorageKey = 'zoz_gold_blank_' + Date.now();
+
+        // Give the shared copy its own storage namespace and disable legacy-data migration.
+        blankHtml = blankHtml.replace(
+          "const STORAGE_KEY = 'we_manager_pro_clean_v5';",
+          "const STORAGE_KEY = '" + uniqueStorageKey + "';"
+        );
+        blankHtml = blankHtml.replace(
+          "const LEGACY_KEYS = ['we_manager_pro_final_v4', 'we_manager_pro_final_v3', 'we_manager_pro_final_v2'];",
+          "const LEGACY_KEYS = [];"
+        );
+
+        // Remove the demo customers completely.
+        blankHtml = blankHtml.replace(
+          /customers:\s*\[\s*\{ id: 'c1'[\s\S]*?\n\s*\],\s*activeMonthId:/,
+          "customers: [],\n        activeMonthId:"
+        );
+
+        // Start with only the current month and an empty month record.
+        blankHtml = blankHtml.replace(
+          /activeMonthId: aprId,\s*months: \{\s*\[marId\]: marRecord,\s*\[aprId\]: aprRecord,\s*\[mayId\]: mayRecord\s*\}/,
+          "activeMonthId: formatMonthId(new Date().getFullYear(), new Date().getMonth() + 1),\n        months: { [formatMonthId(new Date().getFullYear(), new Date().getMonth() + 1)]: createEmptyMonthRecord(formatMonthId(new Date().getFullYear(), new Date().getMonth() + 1)) }"
+        );
+
+        if (!blankHtml.includes("const STORAGE_KEY = '" + uniqueStorageKey + "';") ||
+            !blankHtml.includes("customers: [],") ||
+            !blankHtml.includes("activeMonthId: formatMonthId(new Date().getFullYear()")) {
+          throw new Error('تعذر تجهيز نسخة فارغة بصورة صحيحة');
+        }
+
+        const file = new File(
+          [blankHtml],
+          'ZOZ-GOLD-نسخة-فاضية.html',
+          { type: 'text/html' }
+        );
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'ZOZ-GOLD - نسخة فاضية',
+            text: 'نسخة جديدة من تطبيق ZOZ-GOLD تبدأ من الصفر بدون بيانات عملاء أو سجلات سابقة.'
+          });
+          showToast('تم تجهيز مشاركة النسخة الفاضية');
+        } else {
+          const url = URL.createObjectURL(file);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = file.name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 3000);
+          showToast('تم تنزيل النسخة الفاضية على الجهاز');
+        }
+      } catch (err) {
+        showToast('تعذر إنشاء النسخة الفاضية. جرّب من متصفح Chrome.');
+      }
+    }
+
+    /* ==========================================================================
+       10. WHATSAPP BACKUP & RESTORE
+       ========================================================================== */
+    function sendWhatsAppBackup() {
+      const encoded = encodeURIComponent(`WE_BACKUP_START\n${JSON.stringify(appState)}\nWE_BACKUP_END`);
+      const url = `https://wa.me/?text=${encoded}`;
+      const win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
+    }
+
+    function openPasteBackupModal() {
+      openModal(`
+        <h3 class="text-base font-extrabold mb-2">استعادة البيانات من كود واتساب</h3>
+        <textarea id="paste-backup-box" class="input" rows="5" placeholder="الصق كود النسخة الاحتياطية هنا..."></textarea>
+        <div class="flex gap-2 mt-3">
+          <button onclick="processPastedBackup()" class="btn btn-primary w-full">استعادة الآن</button>
+          <button onclick="closeModal()" class="btn btn-outline">إلغاء</button>
+        </div>
+      `);
+    }
+
+    function processPastedBackup() {
+      try {
+        let raw = document.getElementById('paste-backup-box').value.trim();
+        raw = raw.replace('WE_BACKUP_START', '').replace('WE_BACKUP_END', '').trim();
+        const parsed = sanitizeState(JSON.parse(raw));
+        appState = parsed;
+        saveState();
+        closeModal();
+        renderAll();
+        showToast('تم استرجاع جميع البيانات بنجاح!');
+      } catch (e) {
+        showToast('الكود المنسوخ غير صالح');
+      }
+    }
+
+    /* ==========================================================================
+       11. MODAL ENGINE & BOOT
+       ========================================================================== */
+    function openModal(innerHtml) {
+      const root = document.getElementById('modal-root');
+      root.className = 'modal-backdrop';
+      root.innerHTML = `<div class="modal-box">${innerHtml}</div>`;
+      root.onclick = function(e) { if (e.target === root) closeModal(); };
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.className = 'hidden';
+      root.innerHTML = '';
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
