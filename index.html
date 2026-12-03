@@ -1266,15 +1266,6 @@
       const svg = invoiceSvg(data);
       popup.document.open();
       popup.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فاتورة ${invoiceEscape(data.name)}</title><style>body{margin:0;background:#eee;display:flex;justify-content:center}svg{width:min(100%,700px);height:auto}@media print{body{background:#fff}svg{width:100%;max-width:none}}</style></head><body>${svg}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
-<script>
-  // Register the offline app shell on the hosted site.
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-</script>
-
 </body></html>`);
       popup.document.close();
     }
@@ -2787,6 +2778,13 @@
     }
 
     renderAll();
+  // Register the offline app shell on the hosted site.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
   </script>
 </body>
 </html>
